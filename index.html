@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CHENTUS — Facturación Electrónica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+/* CHENTUS — Facturación Electrónica | Bistró Cálido + Profesional */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#1C0F0A;--s1:#2D1B0E;--s2:#3A2415;--s3:#4A3020;
+  --am:#C8873A;--am2:rgba(200,135,58,.15);--am3:rgba(200,135,58,.3);
+  --cr:#F5E6D0;--ca:#8B5E3C;
+  --tx:#F0E4D0;--tm:#A08060;--tf:#5A3E28;
+  --rd:#E05555;--rd2:rgba(224,85,85,.12);
+  --gn:#5CAF7A;--gn2:rgba(92,175,122,.12);
+  --bl:#5B9BD5;--bl2:rgba(91,155,213,.12);
+  --br:rgba(139,94,60,.25);--sh:0 4px 20px rgba(0,0,0,.5);
+  --r1:5px;--r2:9px;--r3:14px;--r4:20px;--tr:170ms cubic-bezier(.4,0,.2,1);
+  --sw:215px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+.hidden{display:none!important}
+.view{min-height:100vh}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--s1)}
+::-webkit-scrollbar-thumb{background:var(--s3);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--am)}
+
+/* BUTTONS */
+.btn-p{background:var(--am);color:var(--bg);border:none;padding:.6rem 1.3rem;font-family:'DM Sans',sans-serif;font-size:.86rem;font-weight:700;cursor:pointer;border-radius:var(--r2);transition:all var(--tr);display:inline-flex;align-items:center;gap:.4rem}
+.btn-p:hover{background:#d99040;box-shadow:0 0 18px var(--am3);transform:translateY(-1px)}
+.btn-p:active{transform:translateY(0)}
+.btn-p:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-p.btn-full{width:100%;justify-content:center}
+.btn-p.btn-sm{padding:.38rem .85rem;font-size:.78rem}
+.btn-p.btn-emit{padding:.72rem 1.4rem;font-size:.9rem;font-weight:700}
+.btn-s{background:transparent;color:var(--am);border:1.5px solid var(--am);padding:.52rem 1.1rem;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;border-radius:var(--r2);transition:all var(--tr);display:inline-flex;align-items:center;gap:.4rem}
+.btn-s:hover{background:var(--am2)}
+.btn-s.btn-sm{padding:.35rem .75rem;font-size:.76rem}
+.btn-s-amber{background:var(--am2);color:var(--am);border:1.5px solid rgba(200,135,58,.4)}
+.btn-ghost-xs{background:transparent;color:var(--tf);border:1px solid var(--br);padding:.26rem .6rem;font-family:'DM Sans',sans-serif;font-size:.74rem;cursor:pointer;border-radius:var(--r1);transition:all var(--tr);display:inline-flex;align-items:center;gap:.28rem}
+.btn-ghost-xs:hover{color:var(--rd);border-color:var(--rd);background:var(--rd2)}
+.btn-icon{background:none;border:none;cursor:pointer;padding:.3rem;border-radius:var(--r1);color:var(--tm);transition:all var(--tr);display:inline-flex;align-items:center}
+.btn-icon:hover{color:var(--am);background:var(--am2)}
+.btn-icon.d:hover{color:var(--rd);background:var(--rd2)}
+
+/* FORMS */
+.fg{display:flex;flex-direction:column;gap:.26rem;margin-bottom:.8rem}
+.fg label{font-size:.7rem;font-weight:600;color:var(--tm);letter-spacing:.05em;text-transform:uppercase}
+.fg input,.fg select,.fg textarea{padding:.56rem .8rem;border:1.5px solid var(--br);border-radius:var(--r2);font-family:'DM Sans',sans-serif;font-size:.87rem;color:var(--tx);background:var(--s2);transition:border-color var(--tr),box-shadow var(--tr);outline:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--am);box-shadow:0 0 0 3px var(--am2)}
+.fg input[readonly]{opacity:.6;cursor:not-allowed}
+.fg select option{background:var(--s2)}
+.fg textarea{resize:vertical;min-height:65px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.input-row{display:flex;gap:.35rem}
+.input-row input{flex:1}
+.sel-sm{padding:.35rem .6rem;border:1.5px solid var(--br);border-radius:var(--r1);font-family:'DM Sans',sans-serif;font-size:.78rem;color:var(--tm);background:var(--s2);outline:none;cursor:pointer;transition:border-color var(--tr)}
+.sel-sm:focus{border-color:var(--am)}
+.sel-sm option{background:var(--s2)}
+
+/* LOGIN */
+#vLogin{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--bg);position:relative}
+.login-glow{position:fixed;inset:0;background:radial-gradient(ellipse 70% 60% at 20% 70%,rgba(200,135,58,.08) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 80% 20%,rgba(139,94,60,.06) 0%,transparent 60%);pointer-events:none}
+.login-card{background:var(--s1);border:1px solid var(--br);border-radius:var(--r4);padding:2.5rem 2rem;width:100%;max-width:380px;box-shadow:var(--sh);position:relative;z-index:1;text-align:center}
+.login-logo{display:flex;justify-content:center;margin-bottom:.75rem}
+.login-brand{font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:var(--am);letter-spacing:.1em;margin-bottom:.1rem}
+.login-sub1{font-size:.82rem;color:var(--cr);font-weight:500;margin-bottom:.1rem}
+.login-sub2{font-size:.74rem;color:var(--tm);margin-bottom:1.75rem}
+.login-hint{font-size:.72rem;color:var(--tf);margin-top:.85rem;background:var(--s2);padding:.4rem .7rem;border-radius:var(--r1);border:1px solid var(--br)}
+.login-card .fg{text-align:left}
+.msg-error{background:var(--rd2);color:var(--rd);padding:.48rem .8rem;border-radius:var(--r1);font-size:.8rem;margin-bottom:.65rem;border:1px solid rgba(224,85,85,.25);text-align:left}
+
+/* LAYOUT */
+#vMain{display:flex;min-height:100vh}
+.sidebar{width:var(--sw);background:var(--s1);border-right:1px solid var(--br);display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sb-logo{padding:1.1rem .95rem;display:flex;align-items:center;gap:.6rem;border-bottom:1px solid var(--br)}
+.sb-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--am);letter-spacing:.06em;display:block;line-height:1.1}
+.sb-ruc{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--tf);display:block}
+.sb-nav{padding:.5rem 0;flex:1}
+.ni{display:flex;align-items:center;gap:.6rem;padding:.58rem 1rem;color:var(--tm);font-family:'DM Sans',sans-serif;font-size:.81rem;font-weight:500;transition:all var(--tr);cursor:pointer;background:none;border:none;width:100%;text-align:left;position:relative}
+.ni:hover{color:var(--tx);background:var(--s2)}
+.ni.active{color:var(--am);background:var(--am2);font-weight:600}
+.ni.active::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--am);border-radius:0 2px 2px 0}
+.ni-logout{color:rgba(224,85,85,.7)}
+.ni-logout:hover{color:var(--rd);background:var(--rd2)}
+.sb-foot{padding:.5rem 0;border-top:1px solid var(--br)}
+.api-badge{display:flex;align-items:center;gap:.45rem;padding:.45rem 1rem;font-size:.73rem;color:var(--tf)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--tf);flex-shrink:0;transition:all .3s}
+.dot.on{background:var(--gn);box-shadow:0 0 6px rgba(92,175,122,.5)}
+.dot.off{background:var(--rd)}
+.main-area{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.topbar{background:var(--s1);border-bottom:1px solid var(--br);padding:.7rem 1.4rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;height:50px}
+.tb-left{display:flex;align-items:center;gap:.85rem}
+.tb-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--cr);letter-spacing:-.01em}
+.tb-date{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--tf)}
+.tb-right{display:flex;gap:.5rem;align-items:center}
+.content-area{flex:1;overflow-y:auto}
+.panel{padding:1.1rem 1.4rem}
+
+/* POS */
+.pos-wrap{display:grid;grid-template-columns:1fr 330px;height:calc(100vh - 50px);overflow:hidden;margin:-1.1rem -1.4rem}
+.pos-left{display:flex;flex-direction:column;border-right:1px solid var(--br);overflow:hidden}
+.pos-search-bar{padding:.75rem 1rem .55rem;border-bottom:1px solid var(--br);flex-shrink:0}
+.sbox{display:flex;align-items:center;gap:.4rem;background:var(--s2);border:1.5px solid var(--br);border-radius:var(--r2);padding:.35rem .68rem;transition:border-color var(--tr);margin-bottom:.5rem}
+.sbox:focus-within{border-color:var(--am)}
+.sbox svg{color:var(--tf);flex-shrink:0}
+.sbox input{background:transparent;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:.82rem;color:var(--tx);width:100%}
+.sbox input::placeholder{color:var(--tf)}
+.cat-row{display:flex;gap:.32rem;flex-wrap:nowrap;overflow-x:auto}
+.cat-row::-webkit-scrollbar{height:2px}
+.cc{display:flex;align-items:center;gap:.3rem;padding:.28rem .75rem;background:var(--s2);border:1.5px solid var(--br);border-radius:var(--r2);cursor:pointer;font-size:.74rem;font-weight:500;color:var(--tm);white-space:nowrap;transition:all var(--tr);user-select:none}
+.cc:hover{border-color:var(--am);color:var(--am)}
+.cc.active{border-color:var(--am);background:var(--am2);color:var(--am);font-weight:600}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:.5rem;padding:.75rem 1rem;overflow-y:auto;flex:1;align-content:start}
+.pi{background:var(--s1);border:1px solid var(--br);border-radius:var(--r3);cursor:pointer;transition:all var(--tr);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.pi:hover{border-color:var(--am);transform:translateY(-2px);box-shadow:0 5px 16px rgba(200,135,58,.15)}
+.pi-img{height:76px;background:var(--s2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pi-img img{width:100%;height:100%;object-fit:cover}
+.pi-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--s2) 0%,var(--s3) 100%)}
+.pi-body{padding:.45rem .6rem .55rem;flex:1;display:flex;flex-direction:column}
+.pi-name{font-size:.76rem;font-weight:600;color:var(--cr);line-height:1.3;margin-bottom:.18rem}
+.pi-price{font-size:.92rem;font-weight:700;color:var(--am);margin-top:auto}
+.pi-add{position:absolute;bottom:.45rem;right:.45rem;width:22px;height:22px;background:var(--am2);border:1px solid rgba(200,135,58,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--am);transition:all var(--tr)}
+.pi:hover .pi-add{background:var(--am);color:var(--bg)}
+
+/* ORDER */
+.pos-right{display:flex;flex-direction:column;background:var(--s1);overflow:hidden}
+.pos-type-bar{padding:.65rem .9rem .45rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--br);flex-shrink:0}
+.type-tabs{display:flex;background:var(--s2);border-radius:var(--r1);padding:2px;gap:2px}
+.tt{padding:.28rem .8rem;border:none;border-radius:calc(var(--r1) - 1px);font-family:'DM Sans',sans-serif;font-size:.76rem;font-weight:600;cursor:pointer;background:transparent;color:var(--tm);transition:all var(--tr)}
+.tt.active{background:var(--am);color:var(--bg)}
+.pos-client{padding:.55rem .9rem;border-bottom:1px solid var(--br);flex-shrink:0}
+.pos-client .fg{margin-bottom:.45rem}
+.order-list{flex:1;overflow-y:auto;padding:.5rem .8rem}
+.order-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;height:100%;color:var(--tf);font-size:.8rem;text-align:center;padding:1.25rem}
+.oi{display:flex;align-items:flex-start;gap:.5rem;padding:.45rem 0;border-bottom:1px solid var(--br)}
+.oi:last-child{border-bottom:none}
+.oi-info{flex:1}
+.oi-name{font-size:.8rem;font-weight:600;color:var(--cr);margin-bottom:.1rem}
+.oi-price{font-size:.83rem;color:var(--am);font-weight:700}
+.oi-ctrl{display:flex;align-items:center;gap:.25rem}
+.qb{background:var(--s2);border:1px solid var(--br);width:21px;height:21px;border-radius:var(--r1);cursor:pointer;font-size:.88rem;display:flex;align-items:center;justify-content:center;color:var(--tm);transition:all var(--tr)}
+.qb:hover{background:var(--am2);color:var(--am);border-color:var(--am)}
+.qd{font-family:'DM Mono',monospace;font-size:.78rem;min-width:19px;text-align:center;color:var(--tx)}
+.oi-rm{background:none;border:none;color:var(--tf);cursor:pointer;font-size:.7rem;padding:.1rem;transition:color var(--tr)}
+.oi-rm:hover{color:var(--rd)}
+.order-foot{padding:.7rem .9rem;border-top:1px solid var(--br);background:var(--s2);flex-shrink:0}
+.tot-row{display:flex;justify-content:space-between;font-size:.76rem;color:var(--tm);padding:.1rem 0}
+.tot-row.main{font-size:.8rem;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.05em;padding-top:.45rem;border-top:1px solid var(--br);margin-top:.28rem}
+.tot-row.main span:last-child{font-size:1.35rem;color:var(--am);font-family:'DM Sans',sans-serif;letter-spacing:-.01em}
+
+/* TABLES */
+.tb2{display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem;gap:.65rem;flex-wrap:wrap}
+.tb2-l{display:flex;align-items:center;gap:.55rem;flex:1}
+.tb2-l .sbox{flex:1;max-width:260px;margin-bottom:0}
+.tw{background:var(--s1);border-radius:var(--r3);overflow:hidden;border:1px solid var(--br);overflow-x:auto}
+.dt{width:100%;border-collapse:collapse;font-size:.8rem}
+.dt th{text-align:left;padding:.55rem .8rem;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--tm);border-bottom:1px solid var(--br);background:var(--s2)}
+.dt td{padding:.65rem .8rem;border-bottom:1px solid var(--br);color:var(--tx);vertical-align:middle}
+.dt tr:hover td{background:rgba(200,135,58,.04)}
+.dt tr:last-child td{border-bottom:none}
+
+/* BADGES */
+.badge{display:inline-block;padding:.15rem .55rem;border-radius:var(--r1);font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-family:'DM Mono',monospace}
+.b-ok{background:var(--gn2);color:var(--gn);border:1px solid rgba(92,175,122,.25)}
+.b-pend{background:rgba(245,200,66,.1);color:#F5C842;border:1px solid rgba(245,200,66,.25)}
+.b-err{background:var(--rd2);color:var(--rd);border:1px solid rgba(224,85,85,.25)}
+.b-local{background:var(--am2);color:var(--am);border:1px solid rgba(200,135,58,.25)}
+.b-act{background:var(--gn2);color:var(--gn);border:1px solid rgba(92,175,122,.25)}
+.b-ina{background:var(--s3);color:var(--tf);border:1px solid var(--br)}
+.b-bol{background:var(--am2);color:var(--am);border:1px solid rgba(200,135,58,.25)}
+.b-fac{background:var(--bl2);color:var(--bl);border:1px solid rgba(91,155,213,.25)}
+.b-nota{background:rgba(139,94,60,.2);color:var(--ca);border:1px solid rgba(139,94,60,.3)}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.75rem;margin-bottom:1.1rem}
+.sc{background:var(--s1);border:1px solid var(--br);border-radius:var(--r3);padding:.95rem 1.1rem;position:relative;overflow:hidden}
+.sc::after{content:'';position:absolute;top:0;right:0;width:60px;height:60px;border-radius:50%;background:var(--am2);transform:translate(20px,-20px)}
+.sc-lbl{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--tm);margin-bottom:.32rem}
+.sc-val{font-size:1.6rem;font-weight:700;color:var(--cr);line-height:1;letter-spacing:-.02em}
+.sc-val.am{color:var(--am)}
+.sc-sub{font-size:.68rem;color:var(--tf);margin-top:.25rem}
+.rep-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.rep-card{background:var(--s1);border:1px solid var(--br);border-radius:var(--r3);padding:1rem}
+.rep-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--tm);margin-bottom:.85rem}
+
+/* CONFIG */
+.cfg-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.cfg-card{background:var(--s1);border:1px solid var(--br);border-radius:var(--r3);padding:1.1rem}
+.cfg-title{font-family:'Playfair Display',serif;font-size:.98rem;font-weight:700;color:var(--cr);margin-bottom:.9rem;padding-bottom:.55rem;border-bottom:1px solid var(--br)}
+.cfg-note{font-size:.72rem;color:var(--tm);margin-top:.45rem}
+.api-status-box{background:var(--s2);border-radius:var(--r2);padding:.7rem .9rem;margin-bottom:.8rem;border:1px solid var(--br)}
+.api-status-row{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--tm);margin-bottom:.35rem}
+.dot-lg{width:9px;height:9px;border-radius:50%;background:var(--tf);flex-shrink:0;transition:all .3s}
+.dot-lg.on{background:var(--gn);box-shadow:0 0 7px rgba(92,175,122,.5)}
+.dot-lg.off{background:var(--rd)}
+.api-status-note{font-size:.72rem;color:var(--tf);line-height:1.5}
+.api-help-box{background:var(--s2);border-radius:var(--r2);padding:.75rem .9rem;margin-top:.85rem;border-left:3px solid var(--am)}
+.api-help-box strong{font-size:.75rem;color:var(--cr);display:block;margin-bottom:.4rem}
+.api-help-box ol{padding-left:1.1rem;font-size:.75rem;color:var(--tm);line-height:1.9}
+.api-help-box a{color:var(--am);text-decoration:none}
+.api-help-box a:hover{text-decoration:underline}
+.logo-upload-wrap{border:2px dashed var(--br);border-radius:var(--r2);padding:.8rem;display:flex;flex-direction:column;align-items:center;gap:.45rem;cursor:pointer;transition:border-color var(--tr),background var(--tr);background:var(--s2);position:relative;overflow:hidden;min-height:110px;justify-content:center}
+.logo-upload-wrap:hover{border-color:var(--am);background:var(--am2)}
+.logo-upload-wrap.has-img{border-style:solid;border-color:var(--am);padding:.5rem}
+.logo-upload-wrap input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;z-index:2}
+#logoPreviewArea{display:flex;flex-direction:column;align-items:center;gap:.32rem;pointer-events:none;color:var(--tf);font-size:.76rem;text-align:center}
+#logoPreviewArea small{font-size:.68rem;color:var(--tf)}
+#logoPreviewArea img{max-width:100%;max-height:80px;object-fit:contain}
+
+/* MODALS */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:300;display:flex;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(6px);animation:fi .2s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.modal{background:var(--s1);border:1px solid var(--br);border-radius:var(--r4);width:100%;max-width:530px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.7);animation:si .22s cubic-bezier(.4,0,.2,1)}
+@keyframes si{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.rmodal{max-width:620px}
+.mh{padding:.95rem 1.3rem;border-bottom:1px solid var(--br);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--s1);z-index:1;border-radius:var(--r4) var(--r4) 0 0}
+.mh h3{font-size:.93rem;font-weight:700;color:var(--cr)}
+.mc{background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--tm);transition:color var(--tr);line-height:1}
+.mc:hover{color:var(--rd)}
+.mb{padding:1.2rem}
+
+/* COMPROBANTE IMPRIMIBLE */
+#compDoc{padding:1.75rem;font-family:'DM Sans',sans-serif;color:#1C0F0A;background:#fff}
+.cd-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.1rem;padding-bottom:.9rem;border-bottom:2px solid #1C0F0A;gap:1rem}
+.cd-logo{flex-shrink:0;width:90px;height:65px;display:flex;align-items:center;justify-content:center;background:#f5e6d0;border-radius:5px;overflow:hidden}
+.cd-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.cd-emp{flex:1}
+.cd-emp-nom{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:800;color:#1C0F0A;letter-spacing:.05em}
+.cd-emp-ruc{font-family:'DM Mono',monospace;font-size:.73rem;color:#5A3E28;margin-top:.12rem}
+.cd-emp-dir{font-size:.71rem;color:#5A3E28;margin-top:.08rem}
+.cd-tipo{text-align:center;min-width:155px}
+.cd-tipo-tit{font-size:.82rem;font-weight:700;color:#fff;background:#1C0F0A;padding:.32rem .9rem;border-radius:4px;display:block;letter-spacing:.04em}
+.cd-tipo-ser{font-family:'DM Mono',monospace;font-size:.76rem;color:#5A3E28;margin-top:.3rem;display:block}
+.cd-tipo-fec{font-size:.7rem;color:#8B5E3C;margin-top:.08rem;display:block}
+.cd-cliente{background:#fdf6ee;border-radius:5px;padding:.65rem .9rem;margin-bottom:.9rem;border-left:3px solid #C8873A}
+.cd-cl-row{display:flex;gap:.45rem;font-size:.78rem;color:#1C0F0A;padding:.08rem 0}
+.cd-cl-row strong{color:#8B5E3C;font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;min-width:75px}
+.cd-table{width:100%;border-collapse:collapse;margin:.85rem 0;font-size:.78rem}
+.cd-table th{text-align:left;padding:.35rem .48rem;font-size:.65rem;text-transform:uppercase;letter-spacing:.05em;color:#8B5E3C;border-bottom:1.5px solid #C8873A}
+.cd-table td{padding:.4rem .48rem;border-bottom:1px solid #e8d8c0;color:#1C0F0A}
+.cd-table tr:last-child td{border-bottom:none}
+.cd-totales{border-top:2px solid #1C0F0A;padding-top:.65rem;margin-top:.45rem}
+.cd-tot-row{display:flex;justify-content:space-between;font-size:.78rem;color:#5A3E28;padding:.15rem 0}
+.cd-tot-final{display:flex;justify-content:space-between;font-size:1rem;font-weight:800;color:#1C0F0A;padding:.38rem 0 0;border-top:1px solid #C8873A;margin-top:.28rem}
+.cd-sunat{display:flex;align-items:center;gap:.45rem;margin-top:.8rem;padding:.55rem .8rem;background:#f0faf4;border-radius:4px;border:1px solid #5CAF7A;font-size:.7rem;color:#2d6a4f}
+.cd-sunat svg{color:#5CAF7A;flex-shrink:0}
+.cd-footer{text-align:center;margin-top:.9rem;padding-top:.65rem;border-top:1px dashed #C8873A;font-size:.68rem;color:#8B5E3C;line-height:1.9}
+.cd-rus{font-size:.65rem;color:#8B5E3C;font-style:italic;margin-top:.35rem;text-align:center}
+.cd-api-info{background:#fff8e1;border:1px solid #C8873A;border-radius:4px;padding:.55rem .8rem;margin-top:.75rem;font-size:.7rem;color:#5A3E28}
+.cd-api-info strong{display:block;margin-bottom:.2rem;color:#1C0F0A}
+
+/* SPINNER */
+.spin-ov{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.spin-box{background:var(--s1);border:1px solid var(--br);border-radius:var(--r3);padding:1.75rem 2.25rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.85rem}
+.spinner{width:38px;height:38px;border:3px solid var(--br);border-top-color:var(--am);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.spin-box p{font-size:.86rem;color:var(--tm)}
+
+/* TOAST */
+.toast-c{position:fixed;bottom:1rem;right:1rem;z-index:600;display:flex;flex-direction:column;gap:.32rem}
+.toast{background:var(--s2);color:var(--tx);border:1px solid var(--br);padding:.58rem .95rem;border-radius:var(--r2);font-size:.8rem;box-shadow:var(--sh);animation:su .3s cubic-bezier(.4,0,.2,1);max-width:270px;border-left:3px solid var(--am)}
+.toast.ok{border-left-color:var(--gn)}
+.toast.err{border-left-color:var(--rd)}
+.toast.info{border-left-color:var(--bl)}
+@keyframes su{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* PRINT */
+@media print{
+  body>*:not(#rmo){display:none!important}
+  #rmo{position:static!important;background:none!important;padding:0!important}
+  .rmodal{max-width:100%!important;border:none!important;box-shadow:none!important;border-radius:0!important}
+  .no-print{display:none!important}
+  #compDoc{padding:0!important}
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .pos-wrap{grid-template-columns:1fr;height:auto}
+  .pos-right{height:420px;border-right:none;border-top:1px solid var(--br)}
+  .rep-grid{grid-template-columns:1fr}
+  .cfg-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  #vMain{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:static}
+  .sb-nav{display:flex;flex-wrap:wrap;padding:.35rem}
+  .ni{flex:1 1 auto;justify-content:center;padding:.45rem .35rem;font-size:.7rem}
+  .ni.active::before{display:none}
+  .fr{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+}
+
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="vLogin" class="view">
+  <div class="login-glow"></div>
+  <div class="login-card">
+    <div class="login-logo">
+      <svg width="60" height="60" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="30" fill="#1C0F0A" stroke="#C8873A" stroke-width="1.5"/>
+        <path d="M16 46C16 26 22 14 32 11C42 14 48 26 48 46" stroke="#C8873A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M22 46C22 30 26 20 32 18C38 20 42 30 42 46" stroke="#C8873A" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".5"/>
+        <line x1="14" y1="48" x2="50" y2="48" stroke="#C8873A" stroke-width="2" stroke-linecap="round"/>
+        <line x1="32" y1="48" x2="32" y2="54" stroke="#C8873A" stroke-width="2" stroke-linecap="round"/>
+        <line x1="24" y1="54" x2="40" y2="54" stroke="#C8873A" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1 class="login-brand">CHENTUS</h1>
+    <p class="login-sub1">Café Restaurant</p>
+    <p class="login-sub2">Sistema de Facturación Electrónica</p>
+    <div id="loginErr" class="msg-error hidden">Usuario o contraseña incorrectos</div>
+    <div class="fg"><label>Usuario</label><input type="text" id="lUser" placeholder="admin"/></div>
+    <div class="fg"><label>Contraseña</label><input type="password" id="lPass" placeholder="••••••••"/></div>
+    <button class="btn-p btn-full" id="loginBtn">Ingresar al sistema</button>
+    <p class="login-hint">admin / chentus123</p>
+  </div>
+</div>
+
+<!-- SISTEMA PRINCIPAL -->
+<div id="vMain" class="view hidden">
+  <aside class="sidebar">
+    <div class="sb-logo">
+      <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="30" fill="#1C0F0A" stroke="#C8873A" stroke-width="1.5"/>
+        <path d="M16 46C16 26 22 14 32 11C42 14 48 26 48 46" stroke="#C8873A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <line x1="14" y1="48" x2="50" y2="48" stroke="#C8873A" stroke-width="2" stroke-linecap="round"/>
+        <line x1="32" y1="48" x2="32" y2="54" stroke="#C8873A" stroke-width="2" stroke-linecap="round"/>
+        <line x1="24" y1="54" x2="40" y2="54" stroke="#C8873A" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div><span class="sb-name">CHENTUS</span><span class="sb-ruc">RUC 10454944831</span></div>
+    </div>
+    <nav class="sb-nav">
+      <button class="ni active" data-p="pos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Nueva Venta</button>
+      <button class="ni" data-p="boletas"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Boletas</button>
+      <button class="ni" data-p="facturas"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="12" y1="17" x2="8" y2="17"/></svg>Facturas</button>
+      <button class="ni" data-p="notas"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Notas de Crédito</button>
+      <button class="ni" data-p="productos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Productos / Menú</button>
+      <button class="ni" data-p="clientes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Clientes</button>
+      <button class="ni" data-p="reportes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Reportes</button>
+      <button class="ni" data-p="config"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Configuración</button>
+    </nav>
+    <div class="sb-foot">
+      <div class="api-badge" id="apiBadge"><span class="dot" id="apiDot"></span><span id="apiTxt">Sin API configurada</span></div>
+      <button class="ni ni-logout" id="logoutBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Salir</button>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="tb-left"><h2 class="tb-title" id="tbTitle">Nueva Venta</h2><span class="tb-date" id="tbDate"></span></div>
+      <div class="tb-right" id="tbActions"></div>
+    </header>
+    <div class="content-area" id="contentArea">
+
+      <!-- POS -->
+      <div id="p-pos" class="panel">
+        <div class="pos-wrap">
+          <div class="pos-left">
+            <div class="pos-search-bar">
+              <div class="sbox"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" id="posSearch" placeholder="Buscar producto..."/></div>
+              <div class="cat-row" id="catRow"></div>
+            </div>
+            <div class="prod-grid" id="prodGrid"></div>
+          </div>
+          <div class="pos-right">
+            <div class="pos-type-bar">
+              <div class="type-tabs"><button class="tt active" data-t="boleta">Boleta</button><button class="tt" data-t="factura">Factura</button></div>
+              <button class="btn-ghost-xs" id="clearBtn">Limpiar</button>
+            </div>
+            <div class="pos-client" id="posClient">
+              <div class="fr">
+                <div class="fg"><label id="docLbl">DNI</label><div class="input-row"><input type="text" id="cDoc" placeholder="00000000" maxlength="11"/><button class="btn-s btn-s-amber" id="buscarBtn" title="Buscar">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button></div></div>
+                <div class="fg"><label>Nombre</label><input type="text" id="cNombre" placeholder="Consumidor Final"/></div>
+              </div>
+              <div class="fg hidden" id="cDirWrap"><label>Dirección</label><input type="text" id="cDir" placeholder="Dirección del cliente"/></div>
+            </div>
+            <div class="order-list" id="orderList">
+              <div class="order-empty" id="orderEmpty"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Agrega productos</span></div>
+            </div>
+            <div class="order-foot">
+              <div id="totalesDiv"></div>
+              <button class="btn-p btn-full btn-emit" id="emitBtn" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span id="emitLbl">Emitir Boleta</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOLETAS -->
+      <div id="p-boletas" class="panel hidden">
+        <div class="tb2"><div class="tb2-l"><div class="sbox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" id="bSearch" placeholder="N° boleta, cliente..."/></div><select class="sel-sm" id="bFiltro"><option value="hoy">Hoy</option><option value="semana">Esta semana</option><option value="mes">Este mes</option><option value="todos">Todos</option></select></div><button class="btn-p btn-sm" id="newBoletaBtn">+ Nueva Boleta</button></div>
+        <div class="tw"><table class="dt"><thead><tr><th>N° Boleta</th><th>Fecha / Hora</th><th>Cliente</th><th>Total</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="bTbody"></tbody></table></div>
+      </div>
+
+      <!-- FACTURAS -->
+      <div id="p-facturas" class="panel hidden">
+        <div class="tb2"><div class="tb2-l"><div class="sbox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" id="fSearch" placeholder="N° factura, RUC, cliente..."/></div><select class="sel-sm" id="fFiltro"><option value="hoy">Hoy</option><option value="semana">Esta semana</option><option value="mes">Este mes</option><option value="todos">Todos</option></select></div><button class="btn-p btn-sm" id="newFacturaBtn">+ Nueva Factura</button></div>
+        <div class="tw"><table class="dt"><thead><tr><th>N° Factura</th><th>Fecha / Hora</th><th>Cliente / RUC</th><th>Subtotal</th><th>IGV</th><th>Total</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="fTbody"></tbody></table></div>
+      </div>
+
+      <!-- NOTAS DE CRÉDITO -->
+      <div id="p-notas" class="panel hidden">
+        <div class="tb2"><div class="sbox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" id="nSearch" placeholder="N° nota, comprobante..."/></div><button class="btn-p btn-sm" id="newNotaBtn">+ Nueva Nota de Crédito</button></div>
+        <div class="tw"><table class="dt"><thead><tr><th>N° Nota</th><th>Fecha</th><th>Comprobante origen</th><th>Motivo</th><th>Total</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="nTbody"></tbody></table></div>
+      </div>
+
+      <!-- PRODUCTOS -->
+      <div id="p-productos" class="panel hidden">
+        <div class="tb2"><div class="sbox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" id="pSearch" placeholder="Buscar producto..."/></div><button class="btn-p btn-sm" id="addProdBtn">+ Agregar producto</button></div>
+        <div class="tw"><table class="dt"><thead><tr><th>Img</th><th>Código</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Tipo IGV</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="pTbody"></tbody></table></div>
+      </div>
+
+      <!-- CLIENTES -->
+      <div id="p-clientes" class="panel hidden">
+        <div class="tb2"><div class="sbox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" id="clSearch" placeholder="Buscar cliente..."/></div><button class="btn-p btn-sm" id="addClienteBtn">+ Agregar cliente</button></div>
+        <div class="tw"><table class="dt"><thead><tr><th>Tipo Doc.</th><th>Número</th><th>Nombre / Razón Social</th><th>Email</th><th>Comprobantes</th><th>Acciones</th></tr></thead><tbody id="clTbody"></tbody></table></div>
+      </div>
+
+      <!-- REPORTES -->
+      <div id="p-reportes" class="panel hidden">
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="rep-grid">
+          <div class="rep-card"><h3 class="rep-title">Ventas últimos 7 días</h3><div style="position:relative;height:200px"><canvas id="cVentas"></canvas></div></div>
+          <div class="rep-card"><h3 class="rep-title">Comprobantes por tipo</h3><div style="position:relative;height:200px"><canvas id="cTipos"></canvas></div></div>
+        </div>
+        <div class="rep-card" style="margin-top:1rem"><h3 class="rep-title">Últimos comprobantes emitidos</h3><div id="repUltimos"></div></div>
+      </div>
+
+      <!-- CONFIGURACIÓN -->
+      <div id="p-config" class="panel hidden">
+        <div class="cfg-grid">
+          <div class="cfg-card">
+            <h3 class="cfg-title">Datos de la Empresa</h3>
+            <div class="fg"><label>Razón Social</label><input type="text" id="cfgRS" value="CHENTUS CAFÉ RESTAURANT"/></div>
+            <div class="fg"><label>RUC</label><input type="text" id="cfgRUC" value="10454944831" readonly/></div>
+            <div class="fg"><label>Dirección</label><input type="text" id="cfgDir" value="Av. Principal s/n, Lima, Perú"/></div>
+            <div class="fg"><label>Teléfono</label><input type="text" id="cfgTel" value="+51 999 000 000"/></div>
+            <div class="fg"><label>Email</label><input type="email" id="cfgEmail" value="contacto@chentus.pe"/></div>
+            <button class="btn-p" id="saveEmpBtn">Guardar datos</button>
+          </div>
+          <div class="cfg-card">
+            <h3 class="cfg-title">Conexión API SUNAT / Nubefact</h3>
+            <div class="api-status-box" id="apiStatusBox">
+              <div class="api-status-row"><span class="dot-lg" id="cfgDot"></span><span id="cfgApiMsg">Sin API configurada — modo local activo</span></div>
+              <p class="api-status-note">Cuando tengas tu API gratuita de SUNAT o Nubefact, pega el token aquí y el sistema enviará los comprobantes automáticamente.</p>
+            </div>
+            <div class="fg"><label>Token API (Nubefact u otro PSE)</label><input type="text" id="cfgToken" placeholder="Pega tu token aquí cuando lo tengas"/></div>
+            <div class="fg"><label>URL del API</label><input type="text" id="cfgUrl" placeholder="https://api.nubefact.com/api/v1/invoice"/></div>
+            <div class="fg"><label>Serie Boletas</label><input type="text" id="cfgSB" placeholder="B001"/></div>
+            <div class="fg"><label>Serie Facturas</label><input type="text" id="cfgSF" placeholder="F001"/></div>
+            <div class="fr"><button class="btn-s btn-s-amber" id="testApiBtn">Probar conexión</button><button class="btn-p" id="saveApiBtn">Guardar</button></div>
+            <div class="api-help-box">
+              <strong>¿Cómo obtener tu API gratuita?</strong>
+              <ol>
+                <li>Regístrate gratis en <a href="https://nubefact.com" target="_blank">nubefact.com</a> con tu RUC</li>
+                <li>Ve a <strong>Configuración → API / Integración</strong></li>
+                <li>Copia tu <strong>Token API</strong> y pégalo arriba</li>
+                <li>Guarda y prueba la conexión</li>
+              </ol>
+            </div>
+          </div>
+          <div class="cfg-card">
+            <h3 class="cfg-title">Logo de la Empresa</h3>
+            <div class="logo-upload-wrap" id="logoWrap">
+              <input type="file" id="logoInput" accept="image/*"/>
+              <div id="logoPreviewArea">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--tf)"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>Subir logo<br><small>PNG, JPG — máx. 2 MB</small></span>
+              </div>
+            </div>
+            <p class="cfg-note">El logo aparecerá en todos los comprobantes impresos.</p>
+          </div>
+          <div class="cfg-card">
+            <h3 class="cfg-title">Seguridad</h3>
+            <div class="fg"><label>Usuario</label><input type="text" id="cfgUser" value="admin"/></div>
+            <div class="fg"><label>Nueva contraseña</label><input type="password" id="cfgPass" placeholder="Dejar vacío para no cambiar"/></div>
+            <button class="btn-p" id="saveSegBtn">Guardar</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL GENÉRICO -->
+<div class="mo hidden" id="mo"><div class="modal"><div class="mh"><h3 id="mTitle">Modal</h3><button class="mc" id="mClose">×</button></div><div id="mBody"></div></div></div>
+
+<!-- MODAL COMPROBANTE RESULTADO -->
+<div class="mo hidden" id="rmo">
+  <div class="modal rmodal">
+    <div class="mh no-print">
+      <h3 id="rmoTitle">Comprobante</h3>
+      <div style="display:flex;gap:.5rem;align-items:center">
+        <button class="btn-p btn-sm" id="printBtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimir</button>
+        <a id="pdfBtn" class="btn-s btn-sm hidden" href="#" target="_blank"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>PDF SUNAT</a>
+        <button class="mc" id="rmoClose">×</button>
+      </div>
+    </div>
+    <div id="compDoc"></div>
+  </div>
+</div>
+
+<!-- SPINNER -->
+<div class="spin-ov hidden" id="spinOv"><div class="spin-box"><div class="spinner"></div><p id="spinMsg">Procesando...</p></div></div>
+
+<!-- TOAST -->
+<div class="toast-c" id="toastC"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+// ============================================================
+// CHENTUS CAFÉ RESTAURANT — Sistema de Facturación Electrónica
+// Modo: LOCAL (localStorage) + preparado para API SUNAT/Nubefact
+// RUC: 10454944831 | Régimen: Nuevo RUS
+// ============================================================
+
+// ---- HELPERS ----
+const $ = id => document.getElementById(id);
+const fmt = n => 'S/ ' + parseFloat(n || 0).toFixed(2);
+const fmtD = d => new Date(d).toLocaleDateString('es-PE',{day:'2-digit',month:'2-digit',year:'numeric'});
+const fmtT = d => new Date(d).toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'});
+const fmtDT = d => fmtD(d) + ' ' + fmtT(d);
+const pad = (n,l=6) => String(n).padStart(l,'0');
+
+function toast(msg, type='ok') {
+  const c = $('toastC'), t = document.createElement('div');
+  t.className = 'toast ' + type; t.textContent = msg;
+  c.appendChild(t); setTimeout(() => t.remove(), 3500);
+}
+function showSpin(msg='Procesando...') { $('spinMsg').textContent = msg; $('spinOv').classList.remove('hidden'); }
+function hideSpin() { $('spinOv').classList.add('hidden'); }
+function openModal(title, html) {
+  $('mTitle').textContent = title;
+  $('mBody').innerHTML = html;
+  $('mo').classList.remove('hidden');
+}
+function closeModal() { $('mo').classList.add('hidden'); }
+$('mClose').addEventListener('click', closeModal);
+$('mo').addEventListener('click', e => { if(e.target === $('mo')) closeModal(); });
+$('rmoClose').addEventListener('click', () => $('rmo').classList.add('hidden'));
+$('rmo').addEventListener('click', e => { if(e.target === $('rmo')) $('rmo').classList.add('hidden'); });
+$('printBtn').addEventListener('click', () => window.print());
+
+// ---- BASE DE DATOS ----
+const KEYS = {
+  PRODS:'ch_prods', CATS:'ch_cats', BOLETAS:'ch_boletas',
+  FACTURAS:'ch_facturas', NOTAS:'ch_notas', CLIENTES:'ch_clientes',
+  CONFIG:'ch_config', SESSION:'ch_session'
+};
+
+const DB = {
+  get(k) { return JSON.parse(localStorage.getItem(k)||'[]'); },
+  set(k,v) { localStorage.setItem(k, JSON.stringify(v)); },
+  getObj(k,def={}) { return JSON.parse(localStorage.getItem(k)||JSON.stringify(def)); },
+  setObj(k,v) { localStorage.setItem(k, JSON.stringify(v)); },
+  nextId(k) { const a=this.get(k); return a.length ? Math.max(...a.map(x=>x.id))+1 : 1; },
+  nextNumComp(k,serie) {
+    const a = this.get(k).filter(x=>x.serie===serie);
+    return a.length ? Math.max(...a.map(x=>x.numero))+1 : 1;
+  },
+  init() {
+    if (!localStorage.getItem(KEYS.CATS)) this.seed();
+  },
+  seed() {
+    const cats = [
+      {id:1,nombre:'Desayunos'},{id:2,nombre:'Bebidas Calientes'},
+      {id:3,nombre:'Bebidas Frías'},{id:4,nombre:'Menú del Día'},
+      {id:5,nombre:'Platos a la Carta'},{id:6,nombre:'Postres y Snacks'}
+    ];
+    const prods = [
+      {id:1,catId:1,codigo:'DES-001',nombre:'Desayuno Americano',precio:12.00,tipoIgv:3,activo:true,imagen:null},
+      {id:2,catId:1,codigo:'DES-002',nombre:'Desayuno Criollo',precio:14.00,tipoIgv:3,activo:true,imagen:null},
+      {id:3,catId:1,codigo:'DES-003',nombre:'Tostadas con Mermelada',precio:8.00,tipoIgv:3,activo:true,imagen:null},
+      {id:4,catId:1,codigo:'DES-004',nombre:'Huevos Revueltos',precio:10.00,tipoIgv:3,activo:true,imagen:null},
+      {id:5,catId:2,codigo:'BEV-001',nombre:'Café Americano',precio:5.00,tipoIgv:3,activo:true,imagen:null},
+      {id:6,catId:2,codigo:'BEV-002',nombre:'Cappuccino',precio:7.00,tipoIgv:3,activo:true,imagen:null},
+      {id:7,catId:2,codigo:'BEV-003',nombre:'Café con Leche',precio:6.00,tipoIgv:3,activo:true,imagen:null},
+      {id:8,catId:2,codigo:'BEV-004',nombre:'Té / Infusión',precio:4.00,tipoIgv:3,activo:true,imagen:null},
+      {id:9,catId:2,codigo:'BEV-005',nombre:'Chocolate Caliente',precio:7.00,tipoIgv:3,activo:true,imagen:null},
+      {id:10,catId:3,codigo:'BEF-001',nombre:'Limonada',precio:6.00,tipoIgv:3,activo:true,imagen:null},
+      {id:11,catId:3,codigo:'BEF-002',nombre:'Jugo de Naranja',precio:7.00,tipoIgv:3,activo:true,imagen:null},
+      {id:12,catId:3,codigo:'BEF-003',nombre:'Agua Mineral',precio:3.00,tipoIgv:3,activo:true,imagen:null},
+      {id:13,catId:3,codigo:'BEF-004',nombre:'Gaseosa',precio:4.00,tipoIgv:3,activo:true,imagen:null},
+      {id:14,catId:4,codigo:'MEN-001',nombre:'Menú Completo',precio:15.00,tipoIgv:3,activo:true,imagen:null},
+      {id:15,catId:4,codigo:'MEN-002',nombre:'Solo Segundo',precio:12.00,tipoIgv:3,activo:true,imagen:null},
+      {id:16,catId:4,codigo:'MEN-003',nombre:'Solo Sopa',precio:6.00,tipoIgv:3,activo:true,imagen:null},
+      {id:17,catId:5,codigo:'CAR-001',nombre:'Lomo Saltado',precio:22.00,tipoIgv:1,activo:true,imagen:null},
+      {id:18,catId:5,codigo:'CAR-002',nombre:'Pollo a la Brasa (1/4)',precio:18.00,tipoIgv:1,activo:true,imagen:null},
+      {id:19,catId:5,codigo:'CAR-003',nombre:'Ceviche de Pescado',precio:20.00,tipoIgv:1,activo:true,imagen:null},
+      {id:20,catId:5,codigo:'CAR-004',nombre:'Tallarines Rojos',precio:14.00,tipoIgv:1,activo:true,imagen:null},
+      {id:21,catId:5,codigo:'CAR-005',nombre:'Milanesa de Pollo',precio:16.00,tipoIgv:1,activo:true,imagen:null},
+      {id:22,catId:6,codigo:'POS-001',nombre:'Torta del Día',precio:8.00,tipoIgv:3,activo:true,imagen:null},
+      {id:23,catId:6,codigo:'POS-002',nombre:'Cheesecake',precio:9.00,tipoIgv:3,activo:true,imagen:null},
+      {id:24,catId:6,codigo:'POS-003',nombre:'Empanada',precio:4.00,tipoIgv:3,activo:true,imagen:null},
+      {id:25,catId:6,codigo:'POS-004',nombre:'Croissant',precio:5.00,tipoIgv:3,activo:true,imagen:null},
+    ];
+    this.set(KEYS.CATS, cats);
+    this.set(KEYS.PRODS, prods);
+    this.set(KEYS.BOLETAS, []);
+    this.set(KEYS.FACTURAS, []);
+    this.set(KEYS.NOTAS, []);
+    this.set(KEYS.CLIENTES, []);
+    this.setObj(KEYS.CONFIG, {
+      razonSocial:'CHENTUS CAFÉ RESTAURANT', ruc:'10454944831',
+      direccion:'Av. Principal s/n, Lima, Perú', telefono:'+51 999 000 000',
+      email:'contacto@chentus.pe', logo:null,
+      apiToken:'', apiUrl:'https://api.nubefact.com/api/v1/invoice',
+      serieBoleta:'B001', serieFactura:'F001',
+      user:'admin', pass:'chentus123'
+    });
+  }
+};
+
+// ---- CONFIG ----
+const CFG = {
+  get() { return DB.getObj(KEYS.CONFIG, {}); },
+  save(data) { DB.setObj(KEYS.CONFIG, {...this.get(), ...data}); }
+};
+
+// ---- NUBEFACT API ----
+const API = {
+  hasToken() { return !!CFG.get().apiToken; },
+  async enviar(payload) {
+    const cfg = CFG.get();
+    if (!cfg.apiToken || !cfg.apiUrl) throw new Error('API no configurada');
+    const resp = await fetch(cfg.apiUrl, {
+      method: 'POST',
+      headers: { 'Authorization': 'Token ' + cfg.apiToken, 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.errors ? data.errors.join(', ') : 'Error al enviar a SUNAT');
+    return data;
+  },
+  buildBoleta(comp) {
+    const cfg = CFG.get();
+    const items = comp.items.map((it,i) => {
+      const esGravado = it.tipoIgv === 1;
+      const vu = esGravado ? parseFloat((it.precio / 1.18).toFixed(6)) : it.precio;
+      const igv = esGravado ? parseFloat((vu * 0.18 * it.qty).toFixed(2)) : 0;
+      const sub = parseFloat((vu * it.qty).toFixed(2));
+      return {
+        unidad_de_medida:'NIU', codigo:it.codigo||'P'+String(i+1).padStart(3,'0'),
+        descripcion:it.nombre, cantidad:it.qty,
+        valor_unitario:vu, precio_unitario:it.precio,
+        descuento:'', subtotal:sub,
+        tipo_de_igv:it.tipoIgv||3, igv:igv,
+        total:parseFloat((it.precio*it.qty).toFixed(2)),
+        anticipo_regularizacion:false, anticipo_documento_serie:'', anticipo_documento_numero:''
+      };
+    });
+    const totalGravada = items.filter(i=>i.tipo_de_igv===1).reduce((s,i)=>s+i.subtotal,0);
+    const totalExonerada = items.filter(i=>i.tipo_de_igv===2||i.tipo_de_igv===3).reduce((s,i)=>s+i.total,0);
+    const totalIgv = items.reduce((s,i)=>s+i.igv,0);
+    const total = comp.total;
+    const hoy = new Date();
+    const fecha = String(hoy.getDate()).padStart(2,'0')+'-'+String(hoy.getMonth()+1).padStart(2,'0')+'-'+hoy.getFullYear();
+    return {
+      operacion:'generar_comprobante', tipo_de_comprobante:3,
+      serie:cfg.serieBoleta||'B001', numero:comp.numero,
+      sunat_transaction:1,
+      cliente_tipo_de_documento: comp.clienteTipoDoc||1,
+      cliente_numero_de_documento: comp.clienteDoc||'00000000',
+      cliente_denominacion: comp.clienteNombre||'CONSUMIDOR FINAL',
+      cliente_direccion: comp.clienteDir||'',
+      cliente_email:'', cliente_email_1:'', cliente_email_2:'',
+      fecha_de_emision:fecha, fecha_de_vencimiento:'',
+      moneda:1, tipo_de_cambio:'', porcentaje_de_igv:18.0,
+      descuento_global:'', total_descuento:'', total_anticipo:'',
+      total_gravada: parseFloat(totalGravada.toFixed(2))||'',
+      total_inafecta:'',
+      total_exonerada: parseFloat(totalExonerada.toFixed(2))||'',
+      total_igv: parseFloat(totalIgv.toFixed(2))||'',
+      total_gratuita:'', total_otros_cargos:'',
+      total: parseFloat(total.toFixed(2)),
+      percepcion_tipo:'', percepcion_base_imponible:'',
+      total_percepcion:'', total_incluido_percepcion:'',
+      detraccion:false, observaciones:comp.nota||'',
+      documento_que_se_modifica_tipo:'', documento_que_se_modifica_serie:'',
+      documento_que_se_modifica_numero:'', tipo_de_nota_de_credito:'',
+      tipo_de_nota_de_debito:'',
+      enviar_automaticamente_a_la_sunat:true,
+      enviar_automaticamente_al_cliente:false,
+      codigo_unico:'', condiciones_de_pago:'', medio_de_pago:'',
+      placa_vehiculo:'', orden_compra_servicio:'',
+      tabla_personalizada_codigo:'', formato_de_pdf:'',
+      items
+    };
+  },
+  buildFactura(comp) {
+    const cfg = CFG.get();
+    const items = comp.items.map((it,i) => {
+      const vu = parseFloat((it.precio / 1.18).toFixed(6));
+      const igv = parseFloat((vu * 0.18 * it.qty).toFixed(2));
+      const sub = parseFloat((vu * it.qty).toFixed(2));
+      return {
+        unidad_de_medida:'NIU', codigo:it.codigo||'P'+String(i+1).padStart(3,'0'),
+        descripcion:it.nombre, cantidad:it.qty,
+        valor_unitario:vu, precio_unitario:it.precio,
+        descuento:'', subtotal:sub, tipo_de_igv:1, igv:igv,
+        total:parseFloat((it.precio*it.qty).toFixed(2)),
+        anticipo_regularizacion:false, anticipo_documento_serie:'', anticipo_documento_numero:''
+      };
+    });
+    const totalGravada = items.reduce((s,i)=>s+i.subtotal,0);
+    const totalIgv = items.reduce((s,i)=>s+i.igv,0);
+    const total = comp.total;
+    const hoy = new Date();
+    const fecha = String(hoy.getDate()).padStart(2,'0')+'-'+String(hoy.getMonth()+1).padStart(2,'0')+'-'+hoy.getFullYear();
+    return {
+      operacion:'generar_comprobante', tipo_de_comprobante:1,
+      serie:cfg.serieFactura||'F001', numero:comp.numero,
+      sunat_transaction:1,
+      cliente_tipo_de_documento:6,
+      cliente_numero_de_documento:comp.clienteDoc,
+      cliente_denominacion:comp.clienteNombre,
+      cliente_direccion:comp.clienteDir||'',
+      cliente_email:'', cliente_email_1:'', cliente_email_2:'',
+      fecha_de_emision:fecha, fecha_de_vencimiento:'',
+      moneda:1, tipo_de_cambio:'', porcentaje_de_igv:18.0,
+      descuento_global:'', total_descuento:'', total_anticipo:'',
+      total_gravada:parseFloat(totalGravada.toFixed(2)),
+      total_inafecta:'', total_exonerada:'',
+      total_igv:parseFloat(totalIgv.toFixed(2)),
+      total_gratuita:'', total_otros_cargos:'',
+      total:parseFloat(total.toFixed(2)),
+      percepcion_tipo:'', percepcion_base_imponible:'',
+      total_percepcion:'', total_incluido_percepcion:'',
+      detraccion:false, observaciones:'',
+      documento_que_se_modifica_tipo:'', documento_que_se_modifica_serie:'',
+      documento_que_se_modifica_numero:'', tipo_de_nota_de_credito:'',
+      tipo_de_nota_de_debito:'',
+      enviar_automaticamente_a_la_sunat:true,
+      enviar_automaticamente_al_cliente:false,
+      codigo_unico:'', condiciones_de_pago:'', medio_de_pago:'',
+      placa_vehiculo:'', orden_compra_servicio:'',
+      tabla_personalizada_codigo:'', formato_de_pdf:'',
+      items
+    };
+  },
+  buildNota(nota) {
+    const cfg = CFG.get();
+    const hoy = new Date();
+    const fecha = String(hoy.getDate()).padStart(2,'0')+'-'+String(hoy.getMonth()+1).padStart(2,'0')+'-'+hoy.getFullYear();
+    const esBoleta = nota.tipoOrigen === 'boleta';
+    return {
+      operacion:'generar_comprobante',
+      tipo_de_comprobante:7,
+      serie: esBoleta ? 'BC01' : 'FC01',
+      numero: nota.numero,
+      sunat_transaction:1,
+      cliente_tipo_de_documento: esBoleta ? 1 : 6,
+      cliente_numero_de_documento: nota.clienteDoc||'00000000',
+      cliente_denominacion: nota.clienteNombre||'CONSUMIDOR FINAL',
+      cliente_direccion:'', cliente_email:'', cliente_email_1:'', cliente_email_2:'',
+      fecha_de_emision:fecha, fecha_de_vencimiento:'',
+      moneda:1, tipo_de_cambio:'', porcentaje_de_igv:18.0,
+      descuento_global:'', total_descuento:'', total_anticipo:'',
+      total_gravada:'', total_inafecta:'', total_exonerada:nota.total,
+      total_igv:0, total_gratuita:'', total_otros_cargos:'',
+      total:nota.total,
+      percepcion_tipo:'', percepcion_base_imponible:'',
+      total_percepcion:'', total_incluido_percepcion:'',
+      detraccion:false,
+      observaciones:nota.motivo,
+      documento_que_se_modifica_tipo: esBoleta ? 3 : 1,
+      documento_que_se_modifica_serie: nota.serieOrigen,
+      documento_que_se_modifica_numero: nota.numeroOrigen,
+      tipo_de_nota_de_credito:1,
+      tipo_de_nota_de_debito:'',
+      enviar_automaticamente_a_la_sunat:true,
+      enviar_automaticamente_al_cliente:false,
+      codigo_unico:'', condiciones_de_pago:'', medio_de_pago:'',
+      placa_vehiculo:'', orden_compra_servicio:'',
+      tabla_personalizada_codigo:'', formato_de_pdf:'',
+      items:[{
+        unidad_de_medida:'NIU', codigo:'NC-001',
+        descripcion:nota.motivo, cantidad:1,
+        valor_unitario:nota.total, precio_unitario:nota.total,
+        descuento:'', subtotal:nota.total,
+        tipo_de_igv:3, igv:0, total:nota.total,
+        anticipo_regularizacion:false, anticipo_documento_serie:'', anticipo_documento_numero:''
+      }]
+    };
+  }
+};
+
+// ---- ESTADO ----
+let order = [], orderType = 'boleta', activeCat = 'all', posSearch = '';
+let chartV = null, chartT = null;
+
+// ---- LOGIN ----
+$('loginBtn').addEventListener('click', doLogin);
+$('lPass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+$('lUser').addEventListener('keydown', e => { if(e.key==='Enter') $('lPass').focus(); });
+
+function doLogin() {
+  const cfg = CFG.get();
+  const u = $('lUser').value.trim(), p = $('lPass').value;
+  if (u === (cfg.user||'admin') && p === (cfg.pass||'chentus123')) {
+    localStorage.setItem(KEYS.SESSION,'1');
+    $('vLogin').classList.add('hidden');
+    $('vMain').classList.remove('hidden');
+    initMain();
+  } else {
+    $('loginErr').classList.remove('hidden');
+    $('lPass').value = '';
+  }
+}
+
+$('logoutBtn').addEventListener('click', () => {
+  localStorage.removeItem(KEYS.SESSION);
+  $('vMain').classList.add('hidden');
+  $('vLogin').classList.remove('hidden');
+  $('lUser').value = ''; $('lPass').value = '';
+  $('loginErr').classList.add('hidden');
+});
+
+// ---- INIT ----
+DB.init();
+if (localStorage.getItem(KEYS.SESSION)) {
+  $('vLogin').classList.add('hidden');
+  $('vMain').classList.remove('hidden');
+  initMain();
+}
+
+function initMain() {
+  updateDate();
+  setInterval(updateDate, 60000);
+  setupNav();
+  updateApiStatus();
+  renderPOS();
+}
+
+function updateDate() {
+  $('tbDate').textContent = new Date().toLocaleDateString('es-PE',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+}
+
+function updateApiStatus() {
+  const has = API.hasToken();
+  $('apiDot').className = 'dot ' + (has ? 'on' : '');
+  $('apiTxt').textContent = has ? 'API SUNAT conectada' : 'Sin API — modo local';
+}
+
+// ---- NAV ----
+const panelTitles = {
+  pos:'Nueva Venta', boletas:'Boletas de Venta', facturas:'Facturas Electrónicas',
+  notas:'Notas de Crédito', productos:'Productos / Menú',
+  clientes:'Clientes', reportes:'Reportes', config:'Configuración'
+};
+
+function setupNav() {
+  document.querySelectorAll('.ni[data-p]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.ni[data-p]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const p = btn.dataset.p;
+      document.querySelectorAll('.panel').forEach(x => x.classList.add('hidden'));
+      $('p-'+p).classList.remove('hidden');
+      $('tbTitle').textContent = panelTitles[p] || p;
+      $('tbActions').innerHTML = '';
+      if (p==='pos') renderPOS();
+      else if (p==='boletas') renderBoletas();
+      else if (p==='facturas') renderFacturas();
+      else if (p==='notas') renderNotas();
+      else if (p==='productos') renderProductos();
+      else if (p==='clientes') renderClientes();
+      else if (p==='reportes') renderReportes();
+      else if (p==='config') renderConfig();
+    });
+  });
+}
+
+// ============================================================
+// POS
+// ============================================================
+function renderPOS() {
+  renderCatRow();
+  renderProdGrid();
+  renderOrder();
+}
+
+function renderCatRow() {
+  const cats = DB.get(KEYS.CATS);
+  const row = $('catRow');
+  row.innerHTML = '<div class="cc '+(activeCat==='all'?'active':'')+'" data-c="all">Todos</div>' +
+    cats.map(c => '<div class="cc '+(activeCat===c.id?'active':'')+'" data-c="'+c.id+'">'+c.nombre+'</div>').join('');
+  row.querySelectorAll('.cc').forEach(el => {
+    el.addEventListener('click', () => {
+      activeCat = el.dataset.c === 'all' ? 'all' : parseInt(el.dataset.c);
+      renderCatRow(); renderProdGrid();
+    });
+  });
+}
+
+function renderProdGrid() {
+  let prods = DB.get(KEYS.PRODS).filter(p => p.activo);
+  if (activeCat !== 'all') prods = prods.filter(p => p.catId === activeCat);
+  if (posSearch) prods = prods.filter(p => p.nombre.toLowerCase().includes(posSearch.toLowerCase()));
+  const grid = $('prodGrid');
+  if (!prods.length) { grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--tf);padding:2rem;font-size:.82rem">Sin productos</div>'; return; }
+  grid.innerHTML = prods.map(p => {
+    const imgH = p.imagen ? '<img src="'+p.imagen+'" alt="'+p.nombre+'" />' : '<div class="pi-ph"><svg width="24" height="24" viewBox="0 0 48 48" fill="none"><path d="M8 36C8 20 16 10 24 8C32 10 40 20 40 36" stroke="#4A3020" stroke-width="2" fill="none" stroke-linecap="round"/><line x1="8" y1="38" x2="40" y2="38" stroke="#4A3020" stroke-width="1.5" stroke-linecap="round"/></svg></div>';
+    return '<div class="pi" data-id="'+p.id+'"><div class="pi-img">'+imgH+'</div><div class="pi-body"><div class="pi-name">'+p.nombre+'</div><div class="pi-price">'+fmt(p.precio)+'</div></div><div class="pi-add"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div>';
+  }).join('');
+  grid.querySelectorAll('.pi').forEach(el => {
+    el.addEventListener('click', () => addToOrder(parseInt(el.dataset.id)));
+  });
+}
+
+$('posSearch').addEventListener('input', e => { posSearch = e.target.value; renderProdGrid(); });
+
+// Tipo tabs
+document.querySelectorAll('.tt').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tt').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    orderType = btn.dataset.t;
+    $('emitLbl').textContent = orderType === 'boleta' ? 'Emitir Boleta' : 'Emitir Factura';
+    $('docLbl').textContent = orderType === 'boleta' ? 'DNI del cliente' : 'RUC del cliente';
+    $('cDirWrap').classList.toggle('hidden', orderType === 'boleta');
+    $('cNombre').placeholder = orderType === 'boleta' ? 'Consumidor Final' : 'Razón social del cliente';
+    renderOrder();
+  });
+});
+
+$('clearBtn').addEventListener('click', () => {
+  if (!order.length) return;
+  if (confirm('¿Limpiar el pedido?')) { order = []; renderOrder(); }
+});
+
+function addToOrder(id) {
+  const p = DB.get(KEYS.PRODS).find(x => x.id === id);
+  if (!p) return;
+  const idx = order.findIndex(x => x.id === id);
+  if (idx > -1) order[idx].qty++;
+  else order.push({id:p.id, codigo:p.codigo, nombre:p.nombre, precio:p.precio, tipoIgv:p.tipoIgv, qty:1});
+  renderOrder();
+  toast(p.nombre + ' agregado');
+}
+
+function renderOrder() {
+  const list = $('orderList'), empty = $('orderEmpty'), btn = $('emitBtn');
+  if (!order.length) {
+    empty.style.display = 'flex';
+    list.querySelectorAll('.oi').forEach(e => e.remove());
+    btn.disabled = true;
+    $('totalesDiv').innerHTML = '';
+    return;
+  }
+  empty.style.display = 'none';
+  btn.disabled = false;
+  list.querySelectorAll('.oi').forEach(e => e.remove());
+  order.forEach(item => {
+    const el = document.createElement('div'); el.className = 'oi';
+    el.innerHTML = '<div class="oi-info"><div class="oi-name">'+item.nombre+'</div><div class="oi-price">'+fmt(item.precio * item.qty)+'</div></div>' +
+      '<div class="oi-ctrl"><button class="qb" data-a="dec" data-id="'+item.id+'">−</button><span class="qd">'+item.qty+'</span><button class="qb" data-a="inc" data-id="'+item.id+'">+</button></div>' +
+      '<button class="oi-rm" data-id="'+item.id+'">×</button>';
+    list.appendChild(el);
+  });
+  list.querySelectorAll('.qb').forEach(b => b.addEventListener('click', () => {
+    const id = parseInt(b.dataset.id), idx = order.findIndex(x=>x.id===id);
+    if (b.dataset.a==='inc') order[idx].qty++;
+    else { order[idx].qty--; if (order[idx].qty<=0) order.splice(idx,1); }
+    renderOrder();
+  }));
+  list.querySelectorAll('.oi-rm').forEach(b => b.addEventListener('click', () => {
+    order = order.filter(x => x.id !== parseInt(b.dataset.id)); renderOrder();
+  }));
+  // Totales
+  const subtotal = order.reduce((s,i) => s + i.precio * i.qty, 0);
+  const igvItems = order.filter(i => i.tipoIgv === 1);
+  const baseGravada = igvItems.reduce((s,i) => s + (i.precio/1.18)*i.qty, 0);
+  const igv = igvItems.reduce((s,i) => s + (i.precio/1.18)*0.18*i.qty, 0);
+  const exonerada = order.filter(i=>i.tipoIgv!==1).reduce((s,i)=>s+i.precio*i.qty,0);
+  let totHtml = '';
+  if (orderType === 'factura') {
+    totHtml = '<div class="tot-row"><span>Base imponible</span><span>'+fmt(baseGravada)+'</span></div>' +
+              '<div class="tot-row"><span>IGV (18%)</span><span>'+fmt(igv)+'</span></div>';
+    if (exonerada > 0) totHtml += '<div class="tot-row"><span>Exonerado</span><span>'+fmt(exonerada)+'</span></div>';
+  } else {
+    totHtml = '<div class="tot-row"><span>Subtotal</span><span>'+fmt(subtotal)+'</span></div>' +
+              '<div class="tot-row" style="font-size:.7rem;opacity:.7"><span>Régimen RUS — sin IGV separado</span><span>—</span></div>';
+  }
+  totHtml += '<div class="tot-row main"><span>TOTAL</span><span>'+fmt(subtotal)+'</span></div>';
+  $('totalesDiv').innerHTML = totHtml;
+}
+
+// ---- EMITIR ----
+$('emitBtn').addEventListener('click', () => {
+  if (!order.length) return;
+  if (orderType === 'boleta') openEmitirBoleta();
+  else openEmitirFactura();
+});
+
+$('buscarBtn').addEventListener('click', () => {
+  const doc = $('cDoc').value.trim();
+  if (!doc) return;
+  const cl = DB.get(KEYS.CLIENTES).find(c => c.numero === doc);
+  if (cl) { $('cNombre').value = cl.nombre; if($('cDir')) $('cDir').value = cl.direccion||''; toast('Cliente encontrado'); }
+  else toast('Cliente no encontrado — ingresa el nombre', 'info');
+});
+
+function openEmitirBoleta() {
+  const total = order.reduce((s,i)=>s+i.precio*i.qty,0);
+  const itemsHtml = order.map(i=>'<div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--tm);padding:.12rem 0"><span>'+i.qty+'x '+i.nombre+'</span><span>'+fmt(i.precio*i.qty)+'</span></div>').join('');
+  openModal('Confirmar Boleta de Venta',
+    '<div class="mb"><div style="background:var(--s2);border-radius:var(--r2);padding:.75rem;border-left:3px solid var(--am);margin-bottom:1rem">'+itemsHtml+'<div style="display:flex;justify-content:space-between;font-weight:700;color:var(--am);padding-top:.4rem;margin-top:.35rem;border-top:1px solid var(--br);font-size:.9rem"><span>TOTAL</span><span>'+fmt(total)+'</span></div></div>' +
+    '<div class="fr"><div class="fg"><label>DNI del cliente</label><input type="text" id="mDoc" value="'+($('cDoc').value||'')+'" placeholder="00000000" maxlength="8"/></div><div class="fg"><label>Nombre</label><input type="text" id="mNombre" value="'+($('cNombre').value||'')+'" placeholder="Consumidor Final"/></div></div>' +
+    '<div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:.75rem"><button class="btn-s" onclick="closeModal()">Cancelar</button><button class="btn-p" id="confirmBoletaBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Generar Boleta</button></div></div>');
+  $('confirmBoletaBtn').addEventListener('click', () => {
+    const doc = $('mDoc').value.trim()||'00000000';
+    const nombre = $('mNombre').value.trim()||'CONSUMIDOR FINAL';
+    closeModal();
+    procesarBoleta(doc, nombre);
+  });
+}
+
+async function procesarBoleta(doc, nombre) {
+  const cfg = CFG.get();
+  const serie = cfg.serieBoleta||'B001';
+  const numero = DB.nextNumComp(KEYS.BOLETAS, serie);
+  const total = order.reduce((s,i)=>s+i.precio*i.qty,0);
+  const comp = {
+    id:Date.now(), tipo:'boleta', serie, numero,
+    numeroCompleto: serie+'-'+pad(numero),
+    fecha:new Date().toISOString(),
+    clienteDoc:doc, clienteNombre:nombre.toUpperCase(), clienteDir:'',
+    clienteTipoDoc:1, items:[...order], total,
+    estado:'local', pdfUrl:null, xmlUrl:null, sunatMsg:''
+  };
+  if (API.hasToken()) {
+    showSpin('Enviando boleta a SUNAT...');
+    try {
+      const payload = API.buildBoleta(comp);
+      const res = await API.enviar(payload);
+      comp.estado = res.aceptada_por_sunat ? 'aceptado' : 'rechazado';
+      comp.pdfUrl = res.enlace_del_pdf||null;
+      comp.xmlUrl = res.enlace_del_xml||null;
+      comp.sunatMsg = res.sunat_description||'';
+    } catch(e) {
+      comp.estado = 'error'; comp.sunatMsg = e.message;
+      toast('Error SUNAT: '+e.message, 'err');
+    }
+    hideSpin();
+  }
+  const boletas = DB.get(KEYS.BOLETAS); boletas.push(comp); DB.set(KEYS.BOLETAS, boletas);
+  guardarCliente(doc, nombre, '');
+  order = []; renderOrder();
+  toast('Boleta '+comp.numeroCompleto+' generada', 'ok');
+  mostrarComprobante(comp);
+}
+
+function openEmitirFactura() {
+  const total = order.reduce((s,i)=>s+i.precio*i.qty,0);
+  const baseGravada = order.reduce((s,i)=>s+(i.precio/1.18)*i.qty,0);
+  const igv = baseGravada * 0.18;
+  const itemsHtml = order.map(i=>'<div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--tm);padding:.12rem 0"><span>'+i.qty+'x '+i.nombre+'</span><span>'+fmt(i.precio*i.qty)+'</span></div>').join('');
+  openModal('Confirmar Factura Electrónica',
+    '<div class="mb"><div style="background:var(--s2);border-radius:var(--r2);padding:.75rem;border-left:3px solid var(--bl);margin-bottom:1rem">'+itemsHtml+'<div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--tm);padding:.1rem 0;margin-top:.35rem;border-top:1px solid var(--br)"><span>Base imponible</span><span>'+fmt(baseGravada)+'</span></div><div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--tm);padding:.1rem 0"><span>IGV (18%)</span><span>'+fmt(igv)+'</span></div><div style="display:flex;justify-content:space-between;font-weight:700;color:var(--bl);padding-top:.35rem;font-size:.9rem"><span>TOTAL</span><span>'+fmt(total)+'</span></div></div>' +
+    '<div class="fr"><div class="fg"><label>RUC del cliente *</label><input type="text" id="mRuc" value="'+($('cDoc').value||'')+'" placeholder="20XXXXXXXXX" maxlength="11"/></div><div class="fg"><label>Razón Social *</label><input type="text" id="mRazon" value="'+($('cNombre').value||'')+'" placeholder="Empresa S.A.C."/></div></div>' +
+    '<div class="fg"><label>Dirección</label><input type="text" id="mDirF" value="" placeholder="Dirección del cliente"/></div>' +
+    '<div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:.75rem"><button class="btn-s" onclick="closeModal()">Cancelar</button><button class="btn-p" id="confirmFactBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Generar Factura</button></div></div>');
+  $('confirmFactBtn').addEventListener('click', () => {
+    const ruc = $('mRuc').value.trim();
+    const razon = $('mRazon').value.trim();
+    const dir = $('mDirF').value.trim();
+    if (!ruc || ruc.length < 11) { toast('Ingresa el RUC del cliente (11 dígitos)', 'err'); return; }
+    if (!razon) { toast('Ingresa la razón social del cliente', 'err'); return; }
+    closeModal();
+    procesarFactura(ruc, razon, dir);
+  });
+}
+
+async function procesarFactura(ruc, razon, dir) {
+  const cfg = CFG.get();
+  const serie = cfg.serieFactura||'F001';
+  const numero = DB.nextNumComp(KEYS.FACTURAS, serie);
+  const total = order.reduce((s,i)=>s+i.precio*i.qty,0);
+  const comp = {
+    id:Date.now(), tipo:'factura', serie, numero,
+    numeroCompleto: serie+'-'+pad(numero),
+    fecha:new Date().toISOString(),
+    clienteDoc:ruc, clienteNombre:razon.toUpperCase(), clienteDir:dir,
+    clienteTipoDoc:6, items:[...order], total,
+    estado:'local', pdfUrl:null, xmlUrl:null, sunatMsg:''
+  };
+  if (API.hasToken()) {
+    showSpin('Enviando factura a SUNAT...');
+    try {
+      const payload = API.buildFactura(comp);
+      const res = await API.enviar(payload);
+      comp.estado = res.aceptada_por_sunat ? 'aceptado' : 'rechazado';
+      comp.pdfUrl = res.enlace_del_pdf||null;
+      comp.xmlUrl = res.enlace_del_xml||null;
+      comp.sunatMsg = res.sunat_description||'';
+    } catch(e) {
+      comp.estado = 'error'; comp.sunatMsg = e.message;
+      toast('Error SUNAT: '+e.message, 'err');
+    }
+    hideSpin();
+  }
+  const facturas = DB.get(KEYS.FACTURAS); facturas.push(comp); DB.set(KEYS.FACTURAS, facturas);
+  guardarCliente(ruc, razon, dir);
+  order = []; renderOrder();
+  toast('Factura '+comp.numeroCompleto+' generada', 'ok');
+  mostrarComprobante(comp);
+}
+
+function guardarCliente(doc, nombre, dir) {
+  if (!doc || doc === '00000000') return;
+  const clientes = DB.get(KEYS.CLIENTES);
+  if (!clientes.find(c => c.numero === doc)) {
+    clientes.push({id:Date.now(), tipo:doc.length===11?'RUC':'DNI', numero:doc, nombre, direccion:dir, email:'', createdAt:new Date().toISOString()});
+    DB.set(KEYS.CLIENTES, clientes);
+  }
+}
+
+// ---- MOSTRAR COMPROBANTE ----
+function mostrarComprobante(comp) {
+  const cfg = CFG.get();
+  const esBoleta = comp.tipo === 'boleta';
+  const esNota = comp.tipo === 'nota';
+  const tipoLabel = esBoleta ? 'BOLETA DE VENTA' : esNota ? 'NOTA DE CRÉDITO' : 'FACTURA ELECTRÓNICA';
+  const baseGravada = comp.items ? comp.items.filter(i=>i.tipoIgv===1).reduce((s,i)=>s+(i.precio/1.18)*i.qty,0) : 0;
+  const igv = baseGravada * 0.18;
+  const exonerada = comp.items ? comp.items.filter(i=>i.tipoIgv!==1).reduce((s,i)=>s+i.precio*i.qty,0) : comp.total;
+  const logoHtml = cfg.logo ? '<img src="'+cfg.logo+'" alt="Logo"/>' : '<svg width="32" height="32" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" fill="#1C0F0A" stroke="#C8873A" stroke-width="1.5"/><path d="M16 46C16 26 22 14 32 11C42 14 48 26 48 46" stroke="#C8873A" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="14" y1="48" x2="50" y2="48" stroke="#C8873A" stroke-width="2" stroke-linecap="round"/></svg>';
+  const itemsHtml = comp.items ? comp.items.map(i=>'<tr><td style="text-align:center">'+i.qty+'</td><td>'+i.nombre+'</td><td style="text-align:right;font-family:DM Mono,monospace">'+fmt(i.precio)+'</td><td style="text-align:right;font-family:DM Mono,monospace">'+fmt(i.precio*i.qty)+'</td></tr>').join('') : '<tr><td colspan="4">'+comp.motivo+'</td></tr>';
+  let totalesHtml = '';
+  if (!esBoleta && !esNota && baseGravada > 0) {
+    totalesHtml = '<div class="cd-tot-row"><span>Base imponible</span><span style="font-family:DM Mono,monospace">'+fmt(baseGravada)+'</span></div>' +
+                  '<div class="cd-tot-row"><span>IGV (18%)</span><span style="font-family:DM Mono,monospace">'+fmt(igv)+'</span></div>';
+    if (exonerada > 0) totalesHtml += '<div class="cd-tot-row"><span>Exonerado</span><span style="font-family:DM Mono,monospace">'+fmt(exonerada)+'</span></div>';
+  } else {
+    totalesHtml = '<div class="cd-tot-row"><span>Subtotal</span><span style="font-family:DM Mono,monospace">'+fmt(comp.total)+'</span></div>';
+  }
+  const estadoHtml = comp.estado === 'aceptado'
+    ? '<div class="cd-sunat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span><strong>Aceptado por SUNAT</strong> — '+comp.sunatMsg+'</span></div>'
+    : '<div class="cd-api-info"><strong>Comprobante guardado localmente</strong>Cuando configures tu API de SUNAT/Nubefact, este comprobante podrá ser enviado automáticamente. Ve a Configuración para ingresar tu token.</div>';
+  $('compDoc').innerHTML =
+    '<div class="cd-header">' +
+      '<div class="cd-logo">'+logoHtml+'</div>' +
+      '<div class="cd-emp"><div class="cd-emp-nom">'+cfg.razonSocial+'</div><div class="cd-emp-ruc">RUC: '+cfg.ruc+'</div><div class="cd-emp-dir">'+cfg.direccion+'</div><div class="cd-emp-dir">Tel: '+cfg.telefono+'</div></div>' +
+      '<div class="cd-tipo"><span class="cd-tipo-tit">'+tipoLabel+'</span><span class="cd-tipo-ser">'+comp.numeroCompleto+'</span><span class="cd-tipo-fec">'+fmtDT(comp.fecha)+'</span></div>' +
+    '</div>' +
+    '<div class="cd-cliente">' +
+      '<div class="cd-cl-row"><strong>'+(comp.clienteTipoDoc===6?'RUC':'DNI')+'</strong>'+comp.clienteDoc+'</div>' +
+      '<div class="cd-cl-row"><strong>Cliente</strong>'+comp.clienteNombre+'</div>' +
+      (comp.clienteDir ? '<div class="cd-cl-row"><strong>Dirección</strong>'+comp.clienteDir+'</div>' : '') +
+    '</div>' +
+    '<table class="cd-table"><thead><tr><th>Cant.</th><th>Descripción</th><th style="text-align:right">P. Unit.</th><th style="text-align:right">Importe</th></tr></thead><tbody>'+itemsHtml+'</tbody></table>' +
+    '<div class="cd-totales">'+totalesHtml+'<div class="cd-tot-final"><span>TOTAL A PAGAR</span><span style="font-family:DM Mono,monospace">'+fmt(comp.total)+'</span></div></div>' +
+    estadoHtml +
+    (esBoleta ? '<div class="cd-rus">Contribuyente del Nuevo RUS — No genera crédito fiscal de IGV</div>' : '') +
+    '<div class="cd-footer">Gracias por su preferencia<br>'+cfg.razonSocial+' | '+cfg.telefono+'<br>Representación impresa del comprobante electrónico</div>';
+  $('rmoTitle').textContent = tipoLabel + ' — ' + comp.numeroCompleto;
+  if (comp.pdfUrl) { $('pdfBtn').href = comp.pdfUrl; $('pdfBtn').classList.remove('hidden'); }
+  else $('pdfBtn').classList.add('hidden');
+  $('rmo').classList.remove('hidden');
+}
+
+// ============================================================
+// BOLETAS
+// ============================================================
+function renderBoletas() {
+  $('newBoletaBtn').onclick = () => { document.querySelector('.ni[data-p="pos"]').click(); };
+  filtrarYRenderBoletas();
+  $('bSearch').addEventListener('input', filtrarYRenderBoletas);
+  $('bFiltro').addEventListener('change', filtrarYRenderBoletas);
+}
+
+function filtrarYRenderBoletas() {
+  const q = $('bSearch').value.toLowerCase();
+  const f = $('bFiltro').value;
+  const now = new Date();
+  let data = DB.get(KEYS.BOLETAS).slice().reverse();
+  if (f==='hoy') data = data.filter(b => new Date(b.fecha).toDateString()===now.toDateString());
+  else if (f==='semana') data = data.filter(b => new Date(b.fecha) >= new Date(now-7*86400000));
+  else if (f==='mes') data = data.filter(b => { const d=new Date(b.fecha); return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear(); });
+  if (q) data = data.filter(b => b.numeroCompleto.toLowerCase().includes(q)||b.clienteNombre.toLowerCase().includes(q));
+  const tbody = $('bTbody');
+  if (!data.length) { tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--tf);padding:2rem">No hay boletas en este período</td></tr>'; return; }
+  tbody.innerHTML = data.map(b => {
+    const badge = b.estado==='aceptado'?'<span class="badge b-ok">Aceptado SUNAT</span>':b.estado==='rechazado'?'<span class="badge b-err">Rechazado</span>':'<span class="badge b-local">Local</span>';
+    return '<tr><td><span style="font-family:DM Mono,monospace;font-size:.78rem;color:var(--am)">'+b.numeroCompleto+'</span></td><td style="font-size:.78rem">'+fmtDT(b.fecha)+'</td><td>'+b.clienteNombre+'</td><td><strong style="color:var(--am)">'+fmt(b.total)+'</strong></td><td>'+badge+'</td><td>' +
+      '<button class="btn-icon" data-id="'+b.id+'" data-a="ver" title="Ver"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>' +
+      '<button class="btn-icon d" data-id="'+b.id+'" data-a="del" title="Eliminar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>' +
+      '</td></tr>';
+  }).join('');
+  tbody.querySelectorAll('[data-a="ver"]').forEach(b => b.addEventListener('click', () => {
+    const comp = DB.get(KEYS.BOLETAS).find(x=>x.id===parseInt(b.dataset.id));
+    if (comp) mostrarComprobante(comp);
+  }));
+  tbody.querySelectorAll('[data-a="del"]').forEach(b => b.addEventListener('click', () => {
+    if (confirm('¿Eliminar esta boleta?')) { DB.set(KEYS.BOLETAS, DB.get(KEYS.BOLETAS).filter(x=>x.id!==parseInt(b.dataset.id))); filtrarYRenderBoletas(); toast('Boleta eliminada','info'); }
+  }));
+}
+
+// ============================================================
+// FACTURAS
+// ============================================================
+function renderFacturas() {
+  $('newFacturaBtn').onclick = () => { document.querySelector('.ni[data-p="pos"]').click(); document.querySelector('.tt[data-t="factura"]').click(); };
+  filtrarYRenderFacturas();
+  $('fSearch').addEventListener('input', filtrarYRenderFacturas);
+  $('fFiltro').addEventListener('change', filtrarYRenderFacturas);
+}
+
+function filtrarYRenderFacturas() {
+  const q = $('fSearch').value.toLowerCase();
+  const f = $('fFiltro').value;
+  const now = new Date();
+  let data = DB.get(KEYS.FACTURAS).slice().reverse();
+  if (f==='hoy') data = data.filter(b => new Date(b.fecha).toDateString()===now.toDateString());
+  else if (f==='semana') data = data.filter(b => new Date(b.fecha) >= new Date(now-7*86400000));
+  else if (f==='mes') data = data.filter(b => { const d=new Date(b.fecha); return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear(); });
+  if (q) data = data.filter(b => b.numeroCompleto.toLowerCase().includes(q)||b.clienteNombre.toLowerCase().includes(q)||b.clienteDoc.includes(q));
+  const tbody = $('fTbody');
+  if (!data.length) { tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--tf);padding:2rem">No hay facturas en este período</td></tr>'; return; }
+  tbody.innerHTML = data.map(b => {
+    const baseGravada = b.items.reduce((s,i)=>s+(i.precio/1.18)*i.qty,0);
+    const igv = baseGravada*0.18;
+    const badge = b.estado==='aceptado'?'<span class="badge b-ok">Aceptado</span>':b.estado==='rechazado'?'<span class="badge b-err">Rechazado</span>':'<span class="badge b-local">Local</span>';
+    return '<tr><td><span style="font-family:DM Mono,monospace;font-size:.78rem;color:var(--bl)">'+b.numeroCompleto+'</span></td><td style="font-size:.78rem">'+fmtDT(b.fecha)+'</td><td><div style="font-size:.82rem">'+b.clienteNombre+'</div><div style="font-family:DM Mono,monospace;font-size:.7rem;color:var(--tm)">'+b.clienteDoc+'</div></td><td style="font-family:DM Mono,monospace;font-size:.78rem">'+fmt(baseGravada)+'</td><td style="font-family:DM Mono,monospace;font-size:.78rem">'+fmt(igv)+'</td><td><strong style="color:var(--bl)">'+fmt(b.total)+'</strong></td><td>'+badge+'</td><td>' +
+      '<button class="btn-icon" data-id="'+b.id+'" data-a="ver" title="Ver"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>' +
+      '<button class="btn-icon d" data-id="'+b.id+'" data-a="del" title="Eliminar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>' +
+      '</td></tr>';
+  }).join('');
+  tbody.querySelectorAll('[data-a="ver"]').forEach(b => b.addEventListener('click', () => { const c=DB.get(KEYS.FACTURAS).find(x=>x.id===parseInt(b.dataset.id)); if(c) mostrarComprobante(c); }));
+  tbody.querySelectorAll('[data-a="del"]').forEach(b => b.addEventListener('click', () => { if(confirm('¿Eliminar?')){ DB.set(KEYS.FACTURAS,DB.get(KEYS.FACTURAS).filter(x=>x.id!==parseInt(b.dataset.id))); filtrarYRenderFacturas(); toast('Factura eliminada','info'); } }));
+}
+
+// ============================================================
+// NOTAS DE CRÉDITO
+// ============================================================
+function renderNotas() {
+  $('newNotaBtn').addEventListener('click', openNuevaNota);
+  filtrarYRenderNotas();
+  $('nSearch').addEventListener('input', filtrarYRenderNotas);
+}
+
+function filtrarYRenderNotas() {
+  const q = $('nSearch').value.toLowerCase();
+  let data = DB.get(KEYS.NOTAS).slice().reverse();
+  if (q) data = data.filter(n => n.numeroCompleto.toLowerCase().includes(q)||n.serieOrigen.toLowerCase().includes(q));
+  const tbody = $('nTbody');
+  if (!data.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--tf);padding:2rem">No hay notas de crédito</td></tr>'; return; }
+  tbody.innerHTML = data.map(n => {
+    const badge = n.estado==='aceptado'?'<span class="badge b-ok">Aceptado</span>':n.estado==='rechazado'?'<span class="badge b-err">Rechazado</span>':'<span class="badge b-local">Local</span>';
+    return '<tr><td><span style="font-family:DM Mono,monospace;font-size:.78rem;color:var(--ca)">'+n.numeroCompleto+'</span></td><td style="font-size:.78rem">'+fmtDT(n.fecha)+'</td><td><span style="font-family:DM Mono,monospace;font-size:.78rem">'+n.serieOrigen+'-'+pad(n.numeroOrigen)+'</span></td><td style="font-size:.78rem">'+n.motivo+'</td><td><strong style="color:var(--ca)">'+fmt(n.total)+'</strong></td><td>'+badge+'</td><td>' +
+      '<button class="btn-icon" data-id="'+n.id+'" data-a="ver" title="Ver"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>' +
+      '<button class="btn-icon d" data-id="'+n.id+'" data-a="del" title="Eliminar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>' +
+      '</td></tr>';
+  }).join('');
+  tbody.querySelectorAll('[data-a="ver"]').forEach(b => b.addEventListener('click', () => { const c=DB.get(KEYS.NOTAS).find(x=>x.id===parseInt(b.dataset.id)); if(c) mostrarComprobante(c); }));
+  tbody.querySelectorAll('[data-a="del"]').forEach(b => b.addEventListener('click', () => { if(confirm('¿Eliminar?')){ DB.set(KEYS.NOTAS,DB.get(KEYS.NOTAS).filter(x=>x.id!==parseInt(b.dataset.id))); filtrarYRenderNotas(); toast('Nota eliminada','info'); } }));
+}
+
+function openNuevaNota() {
+  const boletas = DB.get(KEYS.BOLETAS);
+  const facturas = DB.get(KEYS.FACTURAS);
+  const todos = [...boletas.map(b=>({...b,tipo:'boleta'})), ...facturas.map(f=>({...f,tipo:'factura'}))].sort((a,b)=>new Date(b.fecha)-new Date(a.fecha));
+  const opts = todos.map(c=>'<option value="'+c.id+'|'+c.tipo+'">'+c.numeroCompleto+' — '+c.clienteNombre+' ('+fmt(c.total)+')</option>').join('');
+  openModal('Nueva Nota de Crédito',
+    '<div class="mb"><div class="fg"><label>Comprobante a anular / modificar *</label><select id="nComp"><option value="">— Selecciona —</option>'+opts+'</select></div>' +
+    '<div class="fg"><label>Motivo *</label><select id="nMotivo"><option value="Anulación de la operación">Anulación de la operación</option><option value="Anulación por error en el RUC">Anulación por error en el RUC</option><option value="Corrección por error en la descripción">Corrección por error en la descripción</option><option value="Descuento global">Descuento global</option><option value="Devolución parcial de bienes">Devolución parcial de bienes</option><option value="Devolución total de bienes">Devolución total de bienes</option></select></div>' +
+    '<div class="fg"><label>Monto a acreditar (S/) *</label><input type="number" id="nMonto" step="0.01" min="0.01" placeholder="0.00"/></div>' +
+    '<div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:.75rem"><button class="btn-s" onclick="closeModal()">Cancelar</button><button class="btn-p" id="confirmNotaBtn">Generar Nota de Crédito</button></div></div>');
+  $('confirmNotaBtn').addEventListener('click', () => {
+    const sel = $('nComp').value;
+    const motivo = $('nMotivo').value;
+    const monto = parseFloat($('nMonto').value);
+    if (!sel) { toast('Selecciona un comprobante','err'); return; }
+    if (!monto || monto <= 0) { toast('Ingresa el monto a acreditar','err'); return; }
+    const [id, tipo] = sel.split('|');
+    const orig = tipo==='boleta' ? DB.get(KEYS.BOLETAS).find(x=>x.id===parseInt(id)) : DB.get(KEYS.FACTURAS).find(x=>x.id===parseInt(id));
+    if (!orig) { toast('Comprobante no encontrado','err'); return; }
+    closeModal();
+    procesarNota(orig, tipo, motivo, monto);
+  });
+}
+
+async function procesarNota(orig, tipoOrigen, motivo, monto) {
+  const serie = tipoOrigen==='boleta' ? 'BC01' : 'FC01';
+  const numero = DB.nextNumComp(KEYS.NOTAS, serie);
+  const nota = {
+    id:Date.now(), tipo:'nota', serie, numero,
+    numeroCompleto: serie+'-'+pad(numero),
+    fecha:new Date().toISOString(),
+    tipoOrigen, serieOrigen:orig.serie, numeroOrigen:orig.numero,
+    clienteDoc:orig.clienteDoc, clienteNombre:orig.clienteNombre,
+    clienteTipoDoc:orig.clienteTipoDoc,
+    motivo, total:monto, items:[{nombre:motivo, precio:monto, qty:1, tipoIgv:3, codigo:'NC-001'}],
+    estado:'local', pdfUrl:null, sunatMsg:''
+  };
+  if (API.hasToken()) {
+    showSpin('Enviando nota de crédito a SUNAT...');
+    try {
+      const payload = API.buildNota(nota);
+      const res = await API.enviar(payload);
+      nota.estado = res.aceptada_por_sunat ? 'aceptado' : 'rechazado';
+      nota.pdfUrl = res.enlace_del_pdf||null;
+      nota.sunatMsg = res.sunat_description||'';
+    } catch(e) {
+      nota.estado = 'error'; nota.sunatMsg = e.message;
+      toast('Error SUNAT: '+e.message, 'err');
+    }
+    hideSpin();
+  }
+  const notas = DB.get(KEYS.NOTAS); notas.push(nota); DB.set(KEYS.NOTAS, notas);
+  toast('Nota '+nota.numeroCompleto+' generada', 'ok');
+  mostrarComprobante(nota);
+  filtrarYRenderNotas();
+}
+
+// ============================================================
+// PRODUCTOS
+// ============================================================
+function renderProductos() {
+  $('addProdBtn').onclick = () => openProdModal(null);
+  filtrarYRenderProductos();
+  $('pSearch').addEventListener('input', filtrarYRenderProductos);
+}
+
+function filtrarYRenderProductos() {
+  const q = $('pSearch').value.toLowerCase();
+  const cats = DB.get(KEYS.CATS);
+  let data = DB.get(KEYS.PRODS);
+  if (q) data = data.filter(p => p.nombre.toLowerCase().includes(q)||p.codigo.toLowerCase().includes(q));
+  const tbody = $('pTbody');
+  if (!data.length) { tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--tf);padding:2rem">Sin productos</td></tr>'; return; }
+  tbody.innerHTML = data.map(p => {
+    const cat = cats.find(c=>c.id===p.catId);
+    const thumb = p.imagen ? '<img src="'+p.imagen+'" style="width:100%;height:100%;object-fit:cover" alt=""/>' : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--tf)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
+    const igvLabel = p.tipoIgv===1?'Gravado (18%)':p.tipoIgv===2?'Exonerado':'Inafecto';
+    return '<tr><td><div style="width:34px;height:34px;border-radius:var(--r1);overflow:hidden;background:var(--s3);display:flex;align-items:center;justify-content:center;border:1px solid var(--br)">'+thumb+'</div></td>' +
+      '<td><span style="font-family:DM Mono,monospace;font-size:.76rem">'+p.codigo+'</span></td>' +
+      '<td><strong>'+p.nombre+'</strong></td>' +
+      '<td style="font-size:.78rem;color:var(--tm)">'+(cat?cat.nombre:'—')+'</td>' +
+      '<td><strong style="color:var(--am)">'+fmt(p.precio)+'</strong></td>' +
+      '<td style="font-size:.76rem;color:var(--tm)">'+igvLabel+'</td>' +
+      '<td>'+(p.activo?'<span class="badge b-act">Activo</span>':'<span class="badge b-ina">Inactivo</span>')+'</td>' +
+      '<td><button class="btn-icon" data-id="'+p.id+'" data-a="edit" title="Editar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>' +
+      '<button class="btn-icon d" data-id="'+p.id+'" data-a="del" title="Eliminar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button></td></tr>';
+  }).join('');
+  tbody.querySelectorAll('[data-a="edit"]').forEach(b => b.addEventListener('click', () => openProdModal(parseInt(b.dataset.id))));
+  tbody.querySelectorAll('[data-a="del"]').forEach(b => b.addEventListener('click', () => { if(confirm('¿Eliminar producto?')){ DB.set(KEYS.PRODS,DB.get(KEYS.PRODS).filter(x=>x.id!==parseInt(b.dataset.id))); filtrarYRenderProductos(); renderProdGrid(); toast('Producto eliminado','info'); } }));
+}
+
+function openProdModal(id) {
+  const prod = id ? DB.get(KEYS.PRODS).find(p=>p.id===id) : null;
+  const cats = DB.get(KEYS.CATS);
+  const catOpts = cats.map(c=>'<option value="'+c.id+'"'+(prod&&prod.catId===c.id?' selected':'')+'>'+c.nombre+'</option>').join('');
+  const hasImg = prod && prod.imagen;
+  const imgInner = hasImg
+    ? '<img src="'+prod.imagen+'" style="max-width:100%;max-height:90px;object-fit:contain" alt=""/>'
+    : '<div style="display:flex;flex-direction:column;align-items:center;gap:.3rem;pointer-events:none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--tf)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span style="font-size:.74rem;color:var(--tm)"><strong style="color:var(--am)">Subir imagen</strong></span></div>';
+  openModal(prod?'Editar producto':'Agregar producto',
+    '<div class="mb"><div class="fg"><label>Imagen</label><div class="logo-upload-wrap'+(hasImg?' has-img':'')+'" id="piWrap" style="min-height:100px"><input type="file" id="piFile" accept="image/*"/>'+imgInner+'</div></div>' +
+    '<div class="fr"><div class="fg"><label>Código *</label><input type="text" id="piCod" value="'+(prod?prod.codigo:'')+'" placeholder="CAR-001"/></div><div class="fg"><label>Nombre *</label><input type="text" id="piNom" value="'+(prod?prod.nombre:'')+'" required/></div></div>' +
+    '<div class="fr"><div class="fg"><label>Precio (S/) *</label><input type="number" id="piPre" value="'+(prod?prod.precio:'')+'" step="0.50" min="0" required/></div><div class="fg"><label>Categoría</label><select id="piCat">'+catOpts+'</select></div></div>' +
+    '<div class="fr"><div class="fg"><label>Tipo IGV</label><select id="piIgv"><option value="1"'+(prod&&prod.tipoIgv===1?' selected':'')+'>Gravado (18%)</option><option value="2"'+(prod&&prod.tipoIgv===2?' selected':'')+'>Exonerado</option><option value="3"'+((!prod||prod.tipoIgv===3)?' selected':'')+'>Inafecto</option></select></div><div class="fg"><label>Estado</label><select id="piAct"><option value="true"'+(prod&&prod.activo===false?'':' selected')+'>Activo</option><option value="false"'+(prod&&prod.activo===false?' selected':'')+'>Inactivo</option></select></div></div>' +
+    '<div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:.75rem"><button class="btn-s" onclick="closeModal()">Cancelar</button><button class="btn-p" id="saveProdBtn">'+(prod?'Guardar cambios':'Agregar')+'</button></div></div>');
+  let curImg = prod?.imagen || null;
+  const wrap = $('piWrap');
+  function handleImgChange(e) {
+    const file = e.target.files[0]; if(!file) return;
+    if(file.size>3*1024*1024){toast('Imagen supera 3 MB','err');return;}
+    const reader = new FileReader();
+    reader.onload = ev => {
+      curImg = ev.target.result;
+      wrap.classList.add('has-img');
+      wrap.innerHTML = '<input type="file" id="piFile" accept="image/*"/><img src="'+curImg+'" style="max-width:100%;max-height:90px;object-fit:contain" alt=""/>';
+      $('piFile').addEventListener('change', handleImgChange);
+    };
+    reader.readAsDataURL(file);
+  }
+  $('piFile').addEventListener('change', handleImgChange);
+  $('saveProdBtn').addEventListener('click', () => {
+    const cod = $('piCod').value.trim(), nom = $('piNom').value.trim(), pre = parseFloat($('piPre').value);
+    if(!nom||!pre){toast('Completa nombre y precio','err');return;}
+    const all = DB.get(KEYS.PRODS);
+    const data = {id:id||DB.nextId(KEYS.PRODS), catId:parseInt($('piCat').value), codigo:cod||'P'+Date.now(), nombre:nom, precio:pre, tipoIgv:parseInt($('piIgv').value), activo:$('piAct').value==='true', imagen:curImg};
+    if(id){const idx=all.findIndex(x=>x.id===id);if(idx>-1)all[idx]=data;}else all.push(data);
+    DB.set(KEYS.PRODS,all); closeModal(); filtrarYRenderProductos(); renderProdGrid();
+    toast(prod?'Producto actualizado':'Producto agregado');
+  });
+}
+
+// ============================================================
+// CLIENTES
+// ============================================================
+function renderClientes() {
+  $('addClienteBtn').onclick = () => openClienteModal(null);
+  filtrarYRenderClientes();
+  $('clSearch').addEventListener('input', filtrarYRenderClientes);
+}
+
+function filtrarYRenderClientes() {
+  const q = $('clSearch').value.toLowerCase();
+  let data = DB.get(KEYS.CLIENTES);
+  if (q) data = data.filter(c => c.nombre.toLowerCase().includes(q)||c.numero.includes(q));
+  const tbody = $('clTbody');
+  if (!data.length) { tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--tf);padding:2rem">Sin clientes registrados</td></tr>'; return; }
+  const boletas = DB.get(KEYS.BOLETAS), facturas = DB.get(KEYS.FACTURAS);
+  tbody.innerHTML = data.map(c => {
+    const total = boletas.filter(b=>b.clienteDoc===c.numero).length + facturas.filter(f=>f.clienteDoc===c.numero).length;
+    return '<tr><td><span class="badge '+(c.tipo==='RUC'?'b-fac':'b-bol')+'">'+c.tipo+'</span></td>' +
+      '<td><span style="font-family:DM Mono,monospace;font-size:.8rem">'+c.numero+'</span></td>' +
+      '<td><strong>'+c.nombre+'</strong></td>' +
+      '<td style="font-size:.78rem;color:var(--tm)">'+(c.email||'—')+'</td>' +
+      '<td style="font-family:DM Mono,monospace;font-size:.78rem">'+total+'</td>' +
+      '<td><button class="btn-icon" data-id="'+c.id+'" data-a="edit" title="Editar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>' +
+      '<button class="btn-icon d" data-id="'+c.id+'" data-a="del" title="Eliminar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button></td></tr>';
+  }).join('');
+  tbody.querySelectorAll('[data-a="edit"]').forEach(b => b.addEventListener('click', () => openClienteModal(parseInt(b.dataset.id))));
+  tbody.querySelectorAll('[data-a="del"]').forEach(b => b.addEventListener('click', () => { if(confirm('¿Eliminar cliente?')){ DB.set(KEYS.CLIENTES,DB.get(KEYS.CLIENTES).filter(x=>x.id!==parseInt(b.dataset.id))); filtrarYRenderClientes(); toast('Cliente eliminado','info'); } }));
+}
+
+function openClienteModal(id) {
+  const cl = id ? DB.get(KEYS.CLIENTES).find(c=>c.id===id) : null;
+  openModal(cl?'Editar cliente':'Agregar cliente',
+    '<div class="mb"><div class="fr"><div class="fg"><label>Tipo documento</label><select id="clTipo"><option value="DNI"'+(cl&&cl.tipo==='DNI'?' selected':'')+'>DNI</option><option value="RUC"'+(cl&&cl.tipo==='RUC'?' selected':'')+'>RUC</option><option value="CE"'+(cl&&cl.tipo==='CE'?' selected':'')+'>Carnet Extranjería</option></select></div><div class="fg"><label>Número *</label><input type="text" id="clNum" value="'+(cl?cl.numero:'')+'" maxlength="11"/></div></div>' +
+    '<div class="fg"><label>Nombre / Razón Social *</label><input type="text" id="clNom" value="'+(cl?cl.nombre:'')+'"/></div>' +
+    '<div class="fg"><label>Email</label><input type="email" id="clEmail" value="'+(cl?cl.email||'':'')+'"/></div>' +
+    '<div class="fg"><label>Dirección</label><input type="text" id="clDir" value="'+(cl?cl.direccion||'':'')+'"/></div>' +
+    '<div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:.75rem"><button class="btn-s" onclick="closeModal()">Cancelar</button><button class="btn-p" id="saveClBtn">'+(cl?'Guardar':'Agregar')+'</button></div></div>');
+  $('saveClBtn').addEventListener('click', () => {
+    const num = $('clNum').value.trim(), nom = $('clNom').value.trim();
+    if(!num||!nom){toast('Completa número y nombre','err');return;}
+    const all = DB.get(KEYS.CLIENTES);
+    const data = {id:id||Date.now(), tipo:$('clTipo').value, numero:num, nombre:nom.toUpperCase(), email:$('clEmail').value.trim(), direccion:$('clDir').value.trim(), createdAt:cl?cl.createdAt:new Date().toISOString()};
+    if(id){const idx=all.findIndex(x=>x.id===id);if(idx>-1)all[idx]=data;}else all.push(data);
+    DB.set(KEYS.CLIENTES,all); closeModal(); filtrarYRenderClientes();
+    toast(cl?'Cliente actualizado':'Cliente agregado');
+  });
+}
+
+// ============================================================
+// REPORTES
+// ============================================================
+function renderReportes() {
+  const boletas = DB.get(KEYS.BOLETAS);
+  const facturas = DB.get(KEYS.FACTURAS);
+  const notas = DB.get(KEYS.NOTAS);
+  const now = new Date();
+  const hoy = [...boletas,...facturas].filter(c=>new Date(c.fecha).toDateString()===now.toDateString());
+  const mes = [...boletas,...facturas].filter(c=>{const d=new Date(c.fecha);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();});
+  const totalHoy = hoy.reduce((s,c)=>s+c.total,0);
+  const totalMes = mes.reduce((s,c)=>s+c.total,0);
+  $('statsGrid').innerHTML =
+    '<div class="sc"><div class="sc-lbl">Ventas hoy</div><div class="sc-val am">'+fmt(totalHoy)+'</div><div class="sc-sub">'+hoy.length+' comprobante(s)</div></div>' +
+    '<div class="sc"><div class="sc-lbl">Boletas hoy</div><div class="sc-val">'+boletas.filter(b=>new Date(b.fecha).toDateString()===now.toDateString()).length+'</div><div class="sc-sub">emitidas hoy</div></div>' +
+    '<div class="sc"><div class="sc-lbl">Facturas hoy</div><div class="sc-val">'+facturas.filter(f=>new Date(f.fecha).toDateString()===now.toDateString()).length+'</div><div class="sc-sub">emitidas hoy</div></div>' +
+    '<div class="sc"><div class="sc-lbl">Ventas del mes</div><div class="sc-val">'+fmt(totalMes)+'</div><div class="sc-sub">'+mes.length+' comprobante(s)</div></div>';
+
+  // Chart ventas 7 días
+  const days=[], sales=[];
+  for(let i=6;i>=0;i--){
+    const d=new Date(now); d.setDate(d.getDate()-i);
+    days.push(d.toLocaleDateString('es-PE',{weekday:'short',day:'2-digit'}));
+    sales.push([...boletas,...facturas].filter(c=>new Date(c.fecha).toDateString()===d.toDateString()).reduce((s,c)=>s+c.total,0));
+  }
+  if(chartV) chartV.destroy();
+  chartV = new Chart($('cVentas').getContext('2d'),{type:'bar',data:{labels:days,datasets:[{label:'Ventas',data:sales,backgroundColor:'rgba(200,135,58,.7)',borderColor:'#C8873A',borderWidth:1.5,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'S/ '+c.parsed.y.toFixed(2)}}},scales:{x:{ticks:{color:'#A08060',font:{size:10}},grid:{color:'rgba(139,94,60,.15)'}},y:{ticks:{color:'#A08060',font:{size:10},callback:v=>'S/'+v},grid:{color:'rgba(139,94,60,.15)'},beginAtZero:true}}}});
+
+  // Chart tipos
+  if(chartT) chartT.destroy();
+  chartT = new Chart($('cTipos').getContext('2d'),{type:'doughnut',data:{labels:['Boletas','Facturas','Notas Crédito'],datasets:[{data:[boletas.length,facturas.length,notas.length],backgroundColor:['rgba(200,135,58,.8)','rgba(91,155,213,.8)','rgba(139,94,60,.8)'],borderColor:['#C8873A','#5B9BD5','#8B5E3C'],borderWidth:1.5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:'#A08060',font:{size:11},padding:12}}}}});
+
+  // Últimos comprobantes
+  const ultimos = [...boletas.map(b=>({...b,tipo:'boleta'})),...facturas.map(f=>({...f,tipo:'factura'}))].sort((a,b)=>new Date(b.fecha)-new Date(a.fecha)).slice(0,8);
+  $('repUltimos').innerHTML = ultimos.length
+    ? '<table class="dt"><thead><tr><th>N° Comprobante</th><th>Tipo</th><th>Hora</th><th>Cliente</th><th>Total</th><th>Estado</th></tr></thead><tbody>'+
+      ultimos.map(c=>'<tr><td><span style="font-family:DM Mono,monospace;font-size:.76rem;color:var(--am)">'+c.numeroCompleto+'</span></td><td><span class="badge '+(c.tipo==='boleta'?'b-bol':'b-fac')+'">'+c.tipo+'</span></td><td style="font-size:.76rem">'+fmtT(c.fecha)+'</td><td>'+c.clienteNombre+'</td><td><strong style="color:var(--am)">'+fmt(c.total)+'</strong></td><td><span class="badge '+(c.estado==='aceptado'?'b-ok':c.estado==='rechazado'?'b-err':'b-local')+'">'+c.estado+'</span></td></tr>').join('')+
+      '</tbody></table>'
+    : '<div style="color:var(--tf);font-size:.82rem;padding:1rem">Sin comprobantes emitidos aún</div>';
+}
+
+// ============================================================
+// CONFIGURACIÓN
+// ============================================================
+function renderConfig() {
+  const cfg = CFG.get();
+  $('cfgRS').value = cfg.razonSocial||'';
+  $('cfgRUC').value = cfg.ruc||'10454944831';
+  $('cfgDir').value = cfg.direccion||'';
+  $('cfgTel').value = cfg.telefono||'';
+  $('cfgEmail').value = cfg.email||'';
+  $('cfgToken').value = cfg.apiToken||'';
+  $('cfgUrl').value = cfg.apiUrl||'https://api.nubefact.com/api/v1/invoice';
+  $('cfgSB').value = cfg.serieBoleta||'B001';
+  $('cfgSF').value = cfg.serieFactura||'F001';
+  $('cfgUser').value = cfg.user||'admin';
+  $('cfgPass').value = '';
+  // Logo
+  if (cfg.logo) {
+    $('logoWrap').classList.add('has-img');
+    $('logoPreviewArea').innerHTML = '<img src="'+cfg.logo+'" alt="Logo"/>';
+  }
+  // API status
+  updateCfgApiStatus(!!cfg.apiToken);
+  // Eventos
+  $('saveEmpBtn').onclick = () => {
+    CFG.save({razonSocial:$('cfgRS').value.trim(), direccion:$('cfgDir').value.trim(), telefono:$('cfgTel').value.trim(), email:$('cfgEmail').value.trim()});
+    toast('Datos de empresa guardados');
+  };
+  $('saveApiBtn').onclick = () => {
+    CFG.save({apiToken:$('cfgToken').value.trim(), apiUrl:$('cfgUrl').value.trim(), serieBoleta:$('cfgSB').value.trim()||'B001', serieFactura:$('cfgSF').value.trim()||'F001'});
+    updateApiStatus(); updateCfgApiStatus(!!$('cfgToken').value.trim());
+    toast('Configuración API guardada');
+  };
+  $('testApiBtn').onclick = async () => {
+    const token = $('cfgToken').value.trim(), url = $('cfgUrl').value.trim();
+    if (!token||!url) { toast('Ingresa token y URL primero','err'); return; }
+    showSpin('Probando conexión con SUNAT...');
+    try {
+      const r = await fetch(url, {method:'POST', headers:{'Authorization':'Token '+token,'Content-Type':'application/json'}, body:JSON.stringify({operacion:'consultar_comprobante',tipo_de_comprobante:3,serie:'B001',numero:1})});
+      hideSpin();
+      if (r.status===401||r.status===403) { toast('Token inválido — verifica en Nubefact','err'); updateCfgApiStatus(false); }
+      else { toast('Conexión exitosa con la API','ok'); updateCfgApiStatus(true); }
+    } catch(e) {
+      hideSpin();
+      toast('No se pudo conectar: '+e.message,'err');
+      updateCfgApiStatus(false);
+    }
+  };
+  $('saveSegBtn').onclick = () => {
+    const u = $('cfgUser').value.trim(), p = $('cfgPass').value;
+    if (!u) { toast('Ingresa el usuario','err'); return; }
+    CFG.save({user:u, ...(p?{pass:p}:{})});
+    toast('Seguridad actualizada');
+  };
+  // Logo upload
+  $('logoInput').addEventListener('change', e => {
+    const file = e.target.files[0]; if(!file) return;
+    if(file.size>2*1024*1024){toast('Logo supera 2 MB','err');return;}
+    const reader = new FileReader();
+    reader.onload = ev => {
+      CFG.save({logo:ev.target.result});
+      $('logoWrap').classList.add('has-img');
+      $('logoPreviewArea').innerHTML = '<img src="'+ev.target.result+'" alt="Logo"/>';
+      toast('Logo guardado');
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function updateCfgApiStatus(ok) {
+  const dot = $('cfgDot'), msg = $('cfgApiMsg');
+  if (!dot||!msg) return;
+  dot.className = 'dot-lg ' + (ok?'on':'');
+  msg.textContent = ok ? 'API conectada — comprobantes se enviarán a SUNAT' : 'Sin API configurada — modo local activo';
+}
+
+</script>
+</body>
+</html>
